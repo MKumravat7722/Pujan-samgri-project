@@ -23,9 +23,9 @@ export default function StaticPages() {
       case '/about':
         return (
           <div className="space-y-6 text-slate-600 text-sm leading-relaxed max-w-3xl">
-            <h1 className="text-3xl font-extrabold text-slate-800">About Divya Store</h1>
+            <h1 className="text-3xl font-extrabold text-slate-800">About Kumrawat Store</h1>
             <p>
-              Welcome to <strong>Divya Store</strong>, your sacred and organic companion. Founded in 2020, we started with a simple vision: to make authentic, premium-quality Pujan Samagri and pure, chemical-free groceries accessible to every home.
+              Welcome to <strong>Kumrawat Store</strong>, your sacred and organic companion. Founded in 2020, we started with a simple vision: to make authentic, premium-quality Pujan Samagri and pure, chemical-free groceries accessible to every home.
             </p>
             <p>
               In Indian traditions, prayers and kitchens are considered the heart of a home. We believe that what you use in worship and what you cook in the kitchen should be of the utmost purity. Therefore, we source our herbs, camphor, and grains directly from specialized local farms that follow natural extraction methods.
@@ -51,14 +51,14 @@ export default function StaticPages() {
                   <MapPin className="w-5 h-5 text-orange-600 shrink-0" />
                   <div>
                     <p className="font-bold text-slate-800">Head Office</p>
-                    <p>108, Sacred Temple Road, Sector 12, Noida, UP - 201301</p>
+                    <p>Sonckach Road, Near Baba Market, Pipalrawan, MP - 455118</p>
                   </div>
                 </div>
                 <div className="flex items-center space-x-3">
                   <Phone className="w-5 h-5 text-orange-600" />
                   <div>
                     <p className="font-bold text-slate-800">Call Us</p>
-                    <p>+91 98765 43210</p>
+                    <p>+91 7722871198</p>
                   </div>
                 </div>
                 <div className="flex items-center space-x-3">
@@ -155,7 +155,7 @@ export default function StaticPages() {
         return (
           <div className="space-y-6 text-slate-600 text-sm leading-relaxed max-w-3xl">
             <h1 className="text-3xl font-extrabold text-slate-800">Privacy Policy</h1>
-            <p>At Divya Store, we value your privacy. We collect billing details, shipping addresses, phone numbers, and email accounts solely to process your transactions and improve your user experience.</p>
+            <p>At Kumrawat Store, we value your privacy. We collect billing details, shipping addresses, phone numbers, and email accounts solely to process your transactions and improve your user experience.</p>
             <p>Your details are safely encrypted and are never shared or sold to third-party marketing companies.</p>
           </div>
         );
@@ -164,7 +164,7 @@ export default function StaticPages() {
         return (
           <div className="space-y-6 text-slate-600 text-sm leading-relaxed max-w-3xl">
             <h1 className="text-3xl font-extrabold text-slate-800">Terms & Conditions</h1>
-            <p>By using Divya Store, you agree to comply with our purchasing policies. Prices, product packaging, and stock availability are subject to change. Order cancellations are accepted before shipment dispatch.</p>
+            <p>By using Kumrawat Store, you agree to comply with our purchasing policies. Prices, product packaging, and stock availability are subject to change. Order cancellations are accepted before shipment dispatch.</p>
           </div>
         );
 

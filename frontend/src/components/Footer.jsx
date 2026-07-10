@@ -63,7 +63,7 @@ export default function Footer() {
           {/* Col 1: About */}
           <div className="space-y-4">
             <span className="text-2xl font-bold bg-gradient-to-r from-orange-500 to-amber-400 bg-clip-text text-transparent">
-              Divya Store
+              Kumrawat Store
             </span>
             <p className="text-slate-400 text-sm leading-relaxed">
               Your one-stop destination for authentic Pujan Samagri, fresh Puja flowers, organic groceries, pure cow ghee, and festival staples. Bringing tradition and purity to your doorstep.
@@ -102,7 +102,7 @@ export default function Footer() {
             <h3 className="text-white font-semibold text-sm tracking-wider uppercase mb-4">Contact Info</h3>
             <div className="flex items-start space-x-3 text-sm">
               <MapPin className="w-5 h-5 text-orange-500 shrink-0 mt-0.5" />
-              <span>108, Sacred Temple Road, Sector 12, Noida, UP - 201301</span>
+              <span> Sonckach Road, Near Baba Market, Pipalrawan, MP - 455118</span>
             </div>
             <div className="flex items-center space-x-3 text-sm">
               <Phone className="w-5 h-5 text-orange-500 shrink-0" />
@@ -110,13 +110,13 @@ export default function Footer() {
             </div>
             <div className="flex items-center space-x-3 text-sm">
               <Mail className="w-5 h-5 text-orange-500 shrink-0" />
-              <span>support@divyastore.com</span>
+              <span>support@kumrawatstore.com</span>
             </div>
           </div>
         </div>
 
         <div className="border-t border-slate-800 mt-12 pt-6 text-center text-xs text-slate-500 flex flex-col sm:flex-row justify-between items-center gap-4">
-          <span>&copy; {new Date().getFullYear()} Divya Store. All rights reserved.</span>
+          <span>&copy; {new Date().getFullYear()} Kumrawat Store. All rights reserved.</span>
           <span>Made with purity & devotion in India</span>
         </div>
       </div>

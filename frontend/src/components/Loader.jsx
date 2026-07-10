@@ -7,7 +7,7 @@ export default function Loader({ fullPage = false }) {
         <div className="absolute inset-0 rounded-full border-4 border-orange-100"></div>
         <div className="absolute inset-0 rounded-full border-4 border-orange-600 border-t-transparent animate-spin"></div>
       </div>
-      <span className="text-sm font-medium text-slate-500 animate-pulse">Loading Divya Store...</span>
+      <span className="text-sm font-medium text-slate-500 animate-pulse">Loading Kumrawat Store...</span>
     </div>
   );
 

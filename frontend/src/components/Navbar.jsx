@@ -36,7 +36,7 @@ export default function Navbar() {
           {/* Logo */}
           <Link to="/" className="flex items-center space-x-2">
             <span className="text-2xl font-bold bg-gradient-to-r from-orange-600 to-amber-500 bg-clip-text text-transparent">
-              Divya Store
+              Kumrawat Store
             </span>
             <span className="text-xs bg-orange-100 text-orange-800 font-medium px-2 py-0.5 rounded-full hidden sm:inline">
               Pooja & Groceries
