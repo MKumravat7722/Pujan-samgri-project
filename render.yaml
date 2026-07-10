@@ -1,0 +1,47 @@
+# render.yaml — Render Blueprint (deploys all services at once)
+# Docs: https://render.com/docs/blueprint-spec
+
+databases:
+  - name: pujan-samagri-db
+    plan: free
+    databaseName: pujan_samagri_production
+    user: pujan_samagri_user
+
+services:
+  # ── Backend (Rails API) ────────────────────────────────────────────────────
+  - type: web
+    name: pujan-samagri-backend
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: free
+    healthCheckPath: /up
+    # Note: On Render Free tier, persistent disks are not supported.
+    # To persist uploaded images across redeploys, you can configure AWS S3, Cloudinary, or use a paid plan with a Disk.
+    envVars:
+      - key: RAILS_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: pujan-samagri-db
+          property: connectionString
+      - key: RAILS_MASTER_KEY
+        sync: false
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: RAILS_SERVE_STATIC_FILES
+        value: "true"
+      - key: RAILS_LOG_TO_STDOUT
+        value: "true"
+
+  # ── Frontend (Vite + Nginx) ────────────────────────────────────────────────
+  - type: web
+    name: pujan-samagri-frontend
+    runtime: docker
+    dockerfilePath: ./frontend/Dockerfile
+    dockerContext: ./frontend
+    plan: free
+    envVars:
+      # You can edit this URL in the Render Dashboard after deployment if Render appends a random suffix to your backend URL.
+      - key: VITE_API_URL
+        value: https://pujan-samagri-backend.onrender.com/api/v1

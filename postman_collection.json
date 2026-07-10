@@ -1,0 +1,1505 @@
+{
+	"info": {
+		"_postman_id": "8b5f3a1d-9e6b-4e18-86d7-cd183e8fa9f2",
+		"name": "Pujan Samagri Store API",
+		"description": "API collection for the Pooja and Grocery Shop REST API (Ruby on Rails backend). This collection covers User Authentication, Cart, Wishlist, Addresses, Orders, Coupons, and Admin Dashboard & Resources.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Authentication",
+			"description": "Endpoints related to user registration, login, and profile management.",
+			"item": [
+				{
+					"name": "Register",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Mohit Sharma\",\n  \"email\": \"customer@example.com\",\n  \"password\": \"password123\",\n  \"password_confirmation\": \"password123\",\n  \"phone_number\": \"9876543211\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/auth/register",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"auth",
+								"register"
+							]
+						},
+						"description": "Register a new customer or user account."
+					},
+					"response": []
+				},
+				{
+					"name": "Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = JSON.parse(responseBody);",
+									"if (jsonData.token) {",
+									"    pm.collectionVariables.set(\"token\", jsonData.token);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"customer@example.com\",\n  \"password\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/auth/login",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"auth",
+								"login"
+							]
+						},
+						"description": "Authenticate user and get JWT Bearer token."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Profile",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/auth/me",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"auth",
+								"me"
+							]
+						},
+						"description": "Retrieve current authenticated user's profile details."
+					},
+					"response": []
+				},
+				{
+					"name": "Update Profile",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Mohit Sharma Updated\",\n  \"email\": \"customer@example.com\",\n  \"phone_number\": \"9876543211\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/auth/profile",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"auth",
+								"profile"
+							]
+						},
+						"description": "Update profile information and optionally change password."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Products & Reviews",
+			"description": "Endpoints to view products, search/filter, and submit reviews.",
+			"item": [
+				{
+					"name": "List Products",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/products?category=&search=&min_price=&max_price=&featured=&best_selling=&new_arrival=&sort=newest&limit=20&offset=0",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"products"
+							],
+							"query": [
+								{
+									"key": "category",
+									"value": "",
+									"description": "Category ID or Slug to filter products"
+								},
+								{
+									"key": "search",
+									"value": "",
+									"description": "Search term matching name or description"
+								},
+								{
+									"key": "min_price",
+									"value": "",
+									"description": "Minimum price filter"
+								},
+								{
+									"key": "max_price",
+									"value": "",
+									"description": "Maximum price filter"
+								},
+								{
+									"key": "featured",
+									"value": "",
+									"description": "Filter by featured products ('true' / 'false')"
+								},
+								{
+									"key": "best_selling",
+									"value": "",
+									"description": "Filter by best selling products ('true' / 'false')"
+								},
+								{
+									"key": "new_arrival",
+									"value": "",
+									"description": "Filter by new arrivals ('true' / 'false')"
+								},
+								{
+									"key": "sort",
+									"value": "newest",
+									"description": "Sort order: 'price_asc', 'price_desc', 'rating', 'newest'"
+								},
+								{
+									"key": "limit",
+									"value": "20",
+									"description": "Number of records to fetch"
+								},
+								{
+									"key": "offset",
+									"value": "0",
+									"description": "Pagination offset"
+								}
+							]
+						},
+						"description": "Retrieve list of products with filters, sorting, and pagination."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Product Details",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/products/premium-hawan-samagri-mix-500g",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"products",
+								"premium-hawan-samagri-mix-500g"
+							]
+						},
+						"description": "Retrieve specific product details by slug or ID, along with its reviews and related products."
+					},
+					"response": []
+				},
+				{
+					"name": "Submit Product Review",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"rating\": 5,\n  \"title\": \"Highly Recommended\",\n  \"comment\": \"Excellent fragrance and purifies the air beautifully.\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/products/1/reviews",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"products",
+								"1",
+								"reviews"
+							]
+						},
+						"description": "Submit a review for a product. Requires user authentication."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Categories",
+			"description": "Retrieve categories and nested subcategories.",
+			"item": [
+				{
+					"name": "List Categories",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/categories",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"categories"
+							]
+						},
+						"description": "Retrieve all root-level categories along with their subcategories."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Cart",
+			"description": "Manage shopping cart items in the database.",
+			"item": [
+				{
+					"name": "Get Cart",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/cart",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"cart"
+							]
+						},
+						"description": "Retrieve shopping cart items for the authenticated user."
+					},
+					"response": []
+				},
+				{
+					"name": "Add / Update Cart Item",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"product_id\": 1,\n  \"quantity\": 2,\n  \"overwrite\": false\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/cart",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"cart"
+							]
+						},
+						"description": "Add product to cart or update quantity. If `overwrite` is true, replaces the quantity with the given value; otherwise adds to it."
+					},
+					"response": []
+				},
+				{
+					"name": "Remove Cart Item",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/cart/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"cart",
+								"1"
+							]
+						},
+						"description": "Remove an item from the cart by cart item ID."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Wishlist",
+			"description": "Manage the user's wishlist.",
+			"item": [
+				{
+					"name": "Get Wishlist",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/wishlist",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"wishlist"
+							]
+						},
+						"description": "Retrieve items in the authenticated user's wishlist."
+					},
+					"response": []
+				},
+				{
+					"name": "Add to Wishlist",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"product_id\": 1\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/wishlist",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"wishlist"
+							]
+						},
+						"description": "Add a product to the user's wishlist."
+					},
+					"response": []
+				},
+				{
+					"name": "Remove from Wishlist",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/wishlist/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"wishlist",
+								"1"
+							]
+						},
+						"description": "Remove a product from the user's wishlist by passing the product_id."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Addresses",
+			"description": "Manage user shipping and billing addresses.",
+			"item": [
+				{
+					"name": "List Addresses",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/addresses",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"addresses"
+							]
+						},
+						"description": "List all addresses saved by the user."
+					},
+					"response": []
+				},
+				{
+					"name": "Create Address",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"street_address\": \"123 Temple Road, Sector 4\",\n  \"city\": \"New Delhi\",\n  \"state\": \"Delhi\",\n  \"postal_code\": \"110001\",\n  \"country\": \"India\",\n  \"is_default\": true,\n  \"address_type\": \"shipping\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/addresses",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"addresses"
+							]
+						},
+						"description": "Add a new address record to the user's account."
+					},
+					"response": []
+				},
+				{
+					"name": "Update Address",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"street_address\": \"123 Temple Road, Sector 4, Updated\",\n  \"city\": \"New Delhi\",\n  \"state\": \"Delhi\",\n  \"postal_code\": \"110001\",\n  \"country\": \"India\",\n  \"is_default\": true,\n  \"address_type\": \"shipping\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/addresses/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"addresses",
+								"1"
+							]
+						},
+						"description": "Update details of an existing address record."
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Address",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/addresses/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"addresses",
+								"1"
+							]
+						},
+						"description": "Remove address record from the user's account."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Orders",
+			"description": "Checkout and order history endpoints.",
+			"item": [
+				{
+					"name": "List Orders",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/orders",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"orders"
+							]
+						},
+						"description": "List order history for the authenticated user."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Order Details",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/orders/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"orders",
+								"1"
+							]
+						},
+						"description": "Get detailed summary of a specific order by ID or order number, including order items."
+					},
+					"response": []
+				},
+				{
+					"name": "Place Order (Checkout)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"shipping_address_id\": 1,\n  \"billing_address_id\": 1,\n  \"coupon_code\": \"WELCOME10\",\n  \"payment_method\": \"cod\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/orders",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"orders"
+							]
+						},
+						"description": "Place an order with items currently in the user's cart."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Coupons",
+			"description": "Coupon validation for discounts.",
+			"item": [
+				{
+					"name": "Validate Coupon",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"code\": \"WELCOME10\",\n  \"subtotal\": 500\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/coupons/validate",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"coupons",
+								"validate"
+							]
+						},
+						"description": "Check if a coupon code is valid for use and retrieve the discount amount."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Blog Posts",
+			"description": "Read-only blog system.",
+			"item": [
+				{
+					"name": "List Blogs",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/blog_posts",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"blog_posts"
+							]
+						},
+						"description": "Retrieve list of published blog posts."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Blog Post Details",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/blog_posts/essential-pooja-samagri-checklist",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"blog_posts",
+								"essential-pooja-samagri-checklist"
+							]
+						},
+						"description": "Retrieve full details of a specific blog post by slug or ID."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Admin Portal",
+			"description": "Administrative actions requiring Admin Role.",
+			"item": [
+				{
+					"name": "Admin Dashboard",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/admin/dashboard",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"admin",
+								"dashboard"
+							]
+						},
+						"description": "Get high-level business metrics, low stock products, recent orders, and status counts."
+					},
+					"response": []
+				},
+				{
+					"name": "Products",
+					"description": "Admin product inventory management",
+					"item": [
+						{
+							"name": "List Products (Admin)",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/admin/products",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"products"
+									]
+								},
+								"description": "List all products in the database including drafts and out-of-stock items."
+							},
+							"response": []
+						},
+						{
+							"name": "Get Product Detail (Admin)",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/admin/products/1",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"products",
+										"1"
+									]
+								},
+								"description": "Get detailed attributes of a specific product for editing."
+							},
+							"response": []
+						},
+						{
+							"name": "Create Product (Admin)",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"name\": \"Pure Camphor Tablets (100g)\",\n  \"slug\": \"pure-camphor-tablets-100g\",\n  \"description\": \"100% natural pure camphor tablets, leaves zero residue and is ideal for daily aarti and prayer purifications.\",\n  \"price\": 145.0,\n  \"compare_at_price\": 175.0,\n  \"sku\": \"POJ-CMP-TAB\",\n  \"inventory_quantity\": 80,\n  \"status\": \"active\",\n  \"featured\": true,\n  \"best_selling\": false,\n  \"new_arrival\": true,\n  \"category_id\": 1\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/admin/products",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"products"
+									]
+								},
+								"description": "Create a new product listing."
+							},
+							"response": []
+						},
+						{
+							"name": "Update Product (Admin)",
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"name\": \"Pure Camphor Tablets (100g) Updated\",\n  \"price\": 150.0,\n  \"inventory_quantity\": 90,\n  \"clear_images\": false\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/admin/products/1",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"products",
+										"1"
+									]
+								},
+								"description": "Modify parameters of an existing product. Can clear images by passing clear_images: true."
+							},
+							"response": []
+						},
+						{
+							"name": "Delete Product (Admin)",
+							"request": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/admin/products/1",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"products",
+										"1"
+									]
+								},
+								"description": "Delete a product from catalog."
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Categories",
+					"description": "Admin category tree management",
+					"item": [
+						{
+							"name": "List Categories (Admin)",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/admin/categories",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"categories"
+									]
+								},
+								"description": "List all categories with parent names."
+							},
+							"response": []
+						},
+						{
+							"name": "Get Category Detail (Admin)",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/admin/categories/1",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"categories",
+										"1"
+									]
+								},
+								"description": "Get detailed category information."
+							},
+							"response": []
+						},
+						{
+							"name": "Create Category (Admin)",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"name\": \"Incense & Fragrance\",\n  \"slug\": \"incense-and-fragrance\",\n  \"description\": \"Agarbattis, Camphor, Dhoop, and Oils\",\n  \"parent_id\": 1\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/admin/categories",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"categories"
+									]
+								},
+								"description": "Create a new category. Specify a parent_id to create a subcategory."
+							},
+							"response": []
+						},
+						{
+							"name": "Update Category (Admin)",
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"name\": \"Incense & Fragrance Updated\",\n  \"slug\": \"incense-and-fragrance-updated\"\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/admin/categories/1",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"categories",
+										"1"
+									]
+								},
+								"description": "Update category meta-details."
+							},
+							"response": []
+						},
+						{
+							"name": "Delete Category (Admin)",
+							"request": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/admin/categories/1",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"categories",
+										"1"
+									]
+								},
+								"description": "Delete a category from the database."
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Orders",
+					"description": "Admin customer orders management",
+					"item": [
+						{
+							"name": "List Orders (Admin)",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/admin/orders",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"orders"
+									]
+								},
+								"description": "List all customer orders in the system."
+							},
+							"response": []
+						},
+						{
+							"name": "Get Order Detail (Admin)",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/admin/orders/1",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"orders",
+										"1"
+									]
+								},
+								"description": "Get detailed attributes and line items of a customer's order."
+							},
+							"response": []
+						},
+						{
+							"name": "Update Order Status (Admin)",
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"status\": \"shipped\",\n  \"payment_status\": \"paid\"\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/admin/orders/1",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"orders",
+										"1"
+									]
+								},
+								"description": "Modify order delivery state ('pending', 'shipped', 'delivered', 'cancelled') and payment state ('pending', 'paid', 'refunded')."
+							},
+							"response": []
+						},
+						{
+							"name": "Delete Order (Admin)",
+							"request": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/admin/orders/1",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"orders",
+										"1"
+									]
+								},
+								"description": "Remove order record from history."
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Users",
+					"description": "Admin customer accounts management",
+					"item": [
+						{
+							"name": "List Users (Admin)",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/admin/users",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"users"
+									]
+								},
+								"description": "List all users in the system."
+							},
+							"response": []
+						},
+						{
+							"name": "Get User Detail (Admin)",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/admin/users/1",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"users",
+										"1"
+									]
+								},
+								"description": "Retrieve user details, addresses, and order history."
+							},
+							"response": []
+						},
+						{
+							"name": "Update User (Admin)",
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"name\": \"Mohit Sharma\",\n  \"email\": \"customer@example.com\",\n  \"phone_number\": \"9876543211\",\n  \"role\": \"admin\"\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/admin/users/1",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"users",
+										"1"
+									]
+								},
+								"description": "Modify user parameters (e.g. promoting a user to admin)."
+							},
+							"response": []
+						},
+						{
+							"name": "Delete User (Admin)",
+							"request": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/admin/users/1",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"users",
+										"1"
+									]
+								},
+								"description": "Delete user account. A user cannot delete themselves."
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Coupons",
+					"description": "Admin discount coupon codes management",
+					"item": [
+						{
+							"name": "List Coupons (Admin)",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/admin/coupons",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"coupons"
+									]
+								},
+								"description": "List all coupon codes created."
+							},
+							"response": []
+						},
+						{
+							"name": "Get Coupon Detail (Admin)",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/admin/coupons/1",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"coupons",
+										"1"
+									]
+								},
+								"description": "Get parameters of a specific coupon code."
+							},
+							"response": []
+						},
+						{
+							"name": "Create Coupon (Admin)",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"code\": \"EXTRA30\",\n  \"discount_type\": \"percentage\",\n  \"discount_value\": 30.0,\n  \"active\": true,\n  \"start_date\": \"2026-07-04T00:00:00Z\",\n  \"end_date\": \"2027-07-04T00:00:00Z\",\n  \"usage_limit\": 100\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/admin/coupons",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"coupons"
+									]
+								},
+								"description": "Create a new coupon code."
+							},
+							"response": []
+						},
+						{
+							"name": "Update Coupon (Admin)",
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"active\": false,\n  \"usage_limit\": 150\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/admin/coupons/1",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"coupons",
+										"1"
+									]
+								},
+								"description": "Modify values of an existing coupon."
+							},
+							"response": []
+						},
+						{
+							"name": "Delete Coupon (Admin)",
+							"request": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/admin/coupons/1",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"coupons",
+										"1"
+									]
+								},
+								"description": "Permanently remove a coupon code."
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:3000/api/v1",
+			"type": "string"
+		},
+		{
+			"key": "token",
+			"value": "",
+			"type": "string"
+		}
+	]
+}

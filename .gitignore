@@ -1,0 +1,18 @@
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+frontend/*.local
+
+# Backend (Rails)
+backend/log/*.log
+backend/tmp/
+backend/storage/
+backend/public/assets
+backend/.git
+
+# General / OS
+.DS_Store
+*.swp
+*.swo
+.byebug_history
