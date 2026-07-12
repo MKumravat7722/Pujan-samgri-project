@@ -106,7 +106,7 @@ export default function Footer() {
             </div>
             <div className="flex items-center space-x-3 text-sm">
               <Phone className="w-5 h-5 text-orange-500 shrink-0" />
-              <span>+91 98765 43210</span>
+              <span>+91 7722871198</span>
             </div>
             <div className="flex items-center space-x-3 text-sm">
               <Mail className="w-5 h-5 text-orange-500 shrink-0" />
