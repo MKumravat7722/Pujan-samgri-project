@@ -23,12 +23,10 @@ class Product < ApplicationRecord
   # Fetch image URLs
   def image_urls
     return [] unless images.attached?
-    
     images.map do |image|
-      Rails.application.routes.url_helpers.rails_blob_url(image, only_path: true)
-    rescue
-      # fallback if URL helper fails in some contexts
-      nil
+      image.service_url
+    rescue StandardError
+      Rails.application.routes.url_helpers.rails_blob_url(image, only_path: false)
     end.compact
   end
 
