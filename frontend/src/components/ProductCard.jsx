@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Heart, Star, ShoppingCart } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
+import { getBackendUrl } from '../utils/api';
 
 export default function ProductCard({ product }) {
   const { addToCart } = useCart();
@@ -28,7 +29,7 @@ export default function ProductCard({ product }) {
   };
 
   const imageUrl = product.image_urls && product.image_urls.length > 0
-    ? `http://localhost:3000${product.image_urls[0]}`
+    ? getBackendUrl(product.image_urls[0])
     : getPlaceholderImage();
 
   return (

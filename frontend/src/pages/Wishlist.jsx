@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Heart, ShoppingCart, Trash2, ArrowRight } from 'lucide-react';
 import { useWishlist } from '../context/WishlistContext';
 import { useCart } from '../context/CartContext';
+import { getBackendUrl } from '../utils/api';
 
 export default function Wishlist() {
   const { wishlist, toggleWishlist } = useWishlist();
@@ -50,7 +51,7 @@ export default function Wishlist() {
         {wishlist.map((item) => {
           const product = item.product;
           const imageUrl = product.image_urls && product.image_urls.length > 0
-            ? `http://localhost:3000${product.image_urls[0]}`
+            ? getBackendUrl(product.image_urls[0])
             : getPlaceholderImage(product.name);
 
           return (

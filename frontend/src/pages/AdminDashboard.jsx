@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { LayoutDashboard, ShoppingCart, List, Tag, Users, AlertCircle, Edit, Trash2, Check, RefreshCw } from 'lucide-react';
-import api from '../utils/api';
+import api, { getBackendUrl } from '../utils/api';
 import Loader from '../components/Loader';
 
 export default function AdminDashboard() {
@@ -565,7 +565,7 @@ export default function AdminDashboard() {
                           {pExistingImageUrls.map((url, idx) => (
                             <div key={idx} className="relative group w-14 h-14 rounded-xl overflow-hidden border border-slate-200 bg-white">
                               <img
-                                src={`http://localhost:3000${url}`}
+                                src={getBackendUrl(url)}
                                 alt={`Existing ${idx}`}
                                 className="w-full h-full object-cover"
                               />
@@ -688,7 +688,7 @@ export default function AdminDashboard() {
                           <div className="flex items-center gap-3">
                             {p.image_urls && p.image_urls.length > 0 ? (
                               <img
-                                src={`http://localhost:3000${p.image_urls[0]}`}
+                                src={getBackendUrl(p.image_urls[0])}
                                 alt={p.name}
                                 className="w-10 h-10 object-cover rounded-xl border border-slate-100 shadow-xxs"
                               />

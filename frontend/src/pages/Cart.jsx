@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Trash2, ShoppingBag, Plus, Minus, ArrowRight, Ticket, Percent } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
-import api from '../utils/api';
+import api, { getBackendUrl } from '../utils/api';
 
 export default function Cart() {
   const { cart, updateQuantity, removeFromCart, cartSubtotal, cartItemCount } = useCart();
@@ -116,7 +116,7 @@ export default function Cart() {
           {cart.map((item) => {
             const product = item.product;
             const imageUrl = product.image_urls && product.image_urls.length > 0
-              ? `http://localhost:3000${product.image_urls[0]}`
+              ? getBackendUrl(product.image_urls[0])
               : getPlaceholderImage(product.name);
 
             return (

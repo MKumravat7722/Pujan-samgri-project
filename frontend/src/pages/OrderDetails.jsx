@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link, useLocation } from 'react-router-dom';
 import { CheckCircle2, ChevronRight, Package, MapPin, Receipt, ShieldAlert, Check } from 'lucide-react';
-import api from '../utils/api';
+import api, { getBackendUrl } from '../utils/api';
 import Loader from '../components/Loader';
 
 export default function OrderDetails() {
@@ -152,7 +152,7 @@ export default function OrderDetails() {
                   <div className="flex items-center space-x-4 min-w-0">
                     {item.image_url && (
                       <div className="w-14 h-14 rounded-lg overflow-hidden shrink-0 border border-slate-100 bg-slate-50">
-                        <img src={`http://localhost:3000${item.image_url}`} alt="" className="w-full h-full object-cover" />
+                        <img src={getBackendUrl(item.image_url)} alt="" className="w-full h-full object-cover" />
                       </div>
                     )}
                     <div className="min-w-0 text-left">

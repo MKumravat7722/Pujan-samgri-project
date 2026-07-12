@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Heart, Star, ShoppingCart, ShieldCheck, ChevronRight, Plus, Minus, PackageCheck } from 'lucide-react';
-import api from '../utils/api';
+import api, { getBackendUrl } from '../utils/api';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
 import ProductReviewSection from '../components/ProductReviewSection';
@@ -84,7 +84,7 @@ export default function ProductDetails() {
   };
 
   const images = product.image_urls && product.image_urls.length > 0
-    ? product.image_urls.map(url => `http://localhost:3000${url}`)
+    ? product.image_urls.map((url) => getBackendUrl(url))
     : [getPlaceholderImage()];
 
   return (
