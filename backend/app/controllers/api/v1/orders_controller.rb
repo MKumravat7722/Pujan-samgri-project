@@ -78,8 +78,11 @@ class Api::V1::OrdersController < ApplicationController
         total_amount: total,
         discount_amount: discount,
         shipping_fee: shipping_fee,
-        payment_method: params[:payment_method] || 'cod',
-        payment_status: params[:payment_method] == 'cod' ? 'pending' : 'paid', # assume card payments are pre-authorized
+        # Temporarily forcing COD while online payments are disabled.
+        # Original behavior: payment_method: params[:payment_method] || 'cod',
+        # payment_status: params[:payment_method] == 'cod' ? 'pending' : 'paid',
+        payment_method: 'cod',
+        payment_status: 'pending', # cash orders remain pending until delivery
         status: 'pending',
         coupon: coupon
       )

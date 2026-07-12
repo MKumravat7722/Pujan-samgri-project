@@ -27,8 +27,7 @@ export default function Checkout() {
   const [newCountry, setNewCountry] = useState('India');
   const [newType, setNewType] = useState('shipping');
   const [newDefault, setNewDefault] = useState(false);
-
-  const [paymentMethod, setPaymentMethod] = useState('cod');
+  const [paymentMethod, setPaymentMethod] = useState('cod'); // temporarily fixed to COD
   const [placingOrder, setPlacingOrder] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -110,7 +109,8 @@ export default function Checkout() {
         shipping_address_id: selectedShippingId,
         billing_address_id: selectedBillingId || selectedShippingId,
         coupon_code: couponCode,
-        payment_method: paymentMethod
+        // temporary: payment_method is forced to COD while online payments are disabled
+        payment_method: 'cod'
       });
 
       // Clear local cart state
@@ -138,7 +138,11 @@ export default function Checkout() {
         <span className="text-slate-600 font-medium">Checkout Details</span>
       </div>
 
-      <h1 className="text-3xl font-extrabold text-slate-800 mb-8">Checkout Securely</h1>
+      <h1 className="text-3xl font-extrabold text-slate-800 mb-4">Checkout Securely</h1>
+      <div className="bg-orange-50 text-orange-800 p-4 rounded-2xl border border-orange-200 mb-8 break-words leading-6 text-sm sm:text-base">
+        <p className="font-semibold mb-1">Online payment is temporarily disabled.</p>
+        <p>All orders are currently processed as Cash on Delivery (COD). Please pay cash when your order arrives.</p>
+      </div>
 
       {error && (
         <div className="bg-red-50 text-red-700 text-sm p-4 rounded-xl border border-red-100 flex items-start gap-3 mb-6">
@@ -296,83 +300,96 @@ export default function Checkout() {
           </div>
 
           {/* Payment Method Selector */}
+          {/* Online payment options are temporarily disabled; only COD is available. */}
           <div className="bg-white border border-orange-50/50 rounded-2xl p-6">
             <h3 className="font-bold text-slate-800 text-base flex items-center gap-2 mb-4">
               <CreditCard className="w-5 h-5 text-orange-600" />
               Payment Method
             </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <label
-                className={`flex items-center p-4 border rounded-xl cursor-pointer transition-colors ${
-                  paymentMethod === 'cod' ? 'border-orange-500 bg-orange-50/20' : 'border-slate-100 hover:bg-slate-50'
-                }`}
-              >
-                <input
-                  type="radio"
-                  name="paymentMethod"
-                  checked={paymentMethod === 'cod'}
-                  onChange={() => setPaymentMethod('cod')}
-                  className="text-orange-600 focus:ring-orange-500"
-                />
-                <div className="ml-3 text-left">
-                  <p className="font-bold text-slate-800 text-xs">Cash on Delivery (COD)</p>
-                  <p className="text-xxs text-slate-500">Pay cash upon delivery</p>
-                </div>
-              </label>
-
-              <label
-                className={`flex items-center p-4 border rounded-xl cursor-pointer transition-colors ${
-                  paymentMethod === 'card' ? 'border-orange-500 bg-orange-50/20' : 'border-slate-100 hover:bg-slate-50'
-                }`}
-              >
-                <input
-                  type="radio"
-                  name="paymentMethod"
-                  checked={paymentMethod === 'card'}
-                  onChange={() => setPaymentMethod('card')}
-                  className="text-orange-600 focus:ring-orange-500"
-                />
-                <div className="ml-3 text-left">
-                  <p className="font-bold text-slate-800 text-xs">Card / UPI Payment</p>
-                  <p className="text-xxs text-slate-500">Simulate online cards payment</p>
-                </div>
-              </label>
+            <div className="bg-orange-50 border border-orange-200 rounded-2xl p-4 text-slate-800 text-sm">
+              <p className="font-bold mb-2">Payment Method</p>
+              <p className="mb-1">Cash on Delivery (COD) is the only available payment option right now.</p>
+              <p className="text-slate-600">Online payment methods are temporarily disabled. Please pay with cash when your order is delivered.</p>
             </div>
 
-            {paymentMethod === 'card' && (
-              <div className="bg-slate-50 border border-slate-100 rounded-xl p-4 mt-4 space-y-3 text-xs">
-                <p className="text-slate-500 mb-2 font-medium">Card Simulation</p>
-                <div>
-                  <label className="block text-slate-500 mb-1">Card Number</label>
+            {/*
+              Temporarily hiding online payment choices while COD is the only available option.
+              Restore the payment option UI below when online payments are re-enabled.
+            */}
+            {/*
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <label
+                  className={`flex items-center p-4 border rounded-xl cursor-pointer transition-colors ${
+                    paymentMethod === 'cod' ? 'border-orange-500 bg-orange-50/20' : 'border-slate-100 hover:bg-slate-50'
+                  }`}
+                >
                   <input
-                    type="text"
-                    placeholder="4242 4242 4242 4242"
-                    className="w-full p-2 border border-slate-200 rounded-lg text-xs"
-                    defaultValue="4242424242424242"
+                    type="radio"
+                    name="paymentMethod"
+                    checked={paymentMethod === 'cod'}
+                    onChange={() => setPaymentMethod('cod')}
+                    className="text-orange-600 focus:ring-orange-500"
                   />
-                </div>
-                <div className="grid grid-cols-2 gap-3">
+                  <div className="ml-3 text-left">
+                    <p className="font-bold text-slate-800 text-xs">Cash on Delivery (COD)</p>
+                    <p className="text-xxs text-slate-500">Pay cash upon delivery</p>
+                  </div>
+                </label>
+
+                <label
+                  className={`flex items-center p-4 border rounded-xl cursor-pointer transition-colors ${
+                    paymentMethod === 'card' ? 'border-orange-500 bg-orange-50/20' : 'border-slate-100 hover:bg-slate-50'
+                  }`}
+                >
+                  <input
+                    type="radio"
+                    name="paymentMethod"
+                    checked={paymentMethod === 'card'}
+                    onChange={() => setPaymentMethod('card')}
+                    className="text-orange-600 focus:ring-orange-500"
+                  />
+                  <div className="ml-3 text-left">
+                    <p className="font-bold text-slate-800 text-xs">Card / UPI Payment</p>
+                    <p className="text-xxs text-slate-500">Simulate online cards payment</p>
+                  </div>
+                </label>
+              </div>
+
+              {paymentMethod === 'card' && (
+                <div className="bg-slate-50 border border-slate-100 rounded-xl p-4 mt-4 space-y-3 text-xs">
+                  <p className="text-slate-500 mb-2 font-medium">Card Simulation</p>
                   <div>
-                    <label className="block text-slate-500 mb-1">Expiry Date</label>
+                    <label className="block text-slate-500 mb-1">Card Number</label>
                     <input
                       type="text"
-                      placeholder="MM/YY"
+                      placeholder="4242 4242 4242 4242"
                       className="w-full p-2 border border-slate-200 rounded-lg text-xs"
-                      defaultValue="12/28"
+                      defaultValue="4242424242424242"
                     />
                   </div>
-                  <div>
-                    <label className="block text-slate-500 mb-1">CVV</label>
-                    <input
-                      type="password"
-                      placeholder="***"
-                      className="w-full p-2 border border-slate-200 rounded-lg text-xs"
-                      defaultValue="123"
-                    />
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <label className="block text-slate-500 mb-1">Expiry Date</label>
+                      <input
+                        type="text"
+                        placeholder="MM/YY"
+                        className="w-full p-2 border border-slate-200 rounded-lg text-xs"
+                        defaultValue="12/28"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-slate-500 mb-1">CVV</label>
+                      <input
+                        type="password"
+                        placeholder="***"
+                        className="w-full p-2 border border-slate-200 rounded-lg text-xs"
+                        defaultValue="123"
+                      />
+                    </div>
                   </div>
                 </div>
-              </div>
-            )}
+              )}
+            */}
           </div>
         </div>
 
@@ -425,6 +442,7 @@ export default function Checkout() {
             >
               <span>{placingOrder ? 'Processing...' : 'Place Order'}</span>
             </button>
+            <p className="mt-3 text-center text-xs text-orange-700 sm:text-sm">COD only for now — online payment is disabled temporarily.</p>
           </div>
         </div>
       </div>
