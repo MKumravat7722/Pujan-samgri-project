@@ -155,7 +155,7 @@ export default function AdminDashboard() {
 
       if (pImages && pImages.length > 0) {
         for (let i = 0; i < pImages.length; i++) {
-          formData.append('images[]', pImages[i]);
+          formData.append('images', pImages[i]);
         }
       }
 
