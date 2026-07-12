@@ -52,8 +52,13 @@ class Api::V1::Admin::ProductsController < ApplicationController
 
   # DELETE /api/v1/admin/products/:id
   def destroy
-    @product.destroy
-    render json: { message: 'Product deleted successfully' }, status: :ok
+    if @product.destroy
+      render json: { message: 'Product deleted successfully' }, status: :ok
+    else
+      render json: { errors: @product.errors.full_messages.presence || ['Unable to delete product'] }, status: :unprocessable_entity
+    end
+  rescue ActiveRecord::InvalidForeignKey => e
+    render json: { errors: [e.message] }, status: :unprocessable_entity
   end
 
   private

@@ -202,8 +202,12 @@ export default function AdminDashboard() {
     try {
       await api.delete(`/admin/products/${pId}`);
       loadProducts();
-    } catch {
-      alert('Could not delete product');
+    } catch (err) {
+      const errorMsg = err.response?.data?.errors?.join(', ') ||
+        err.response?.data?.error ||
+        err.message ||
+        'Could not delete product';
+      alert(errorMsg);
     }
   };
 
@@ -672,8 +676,72 @@ export default function AdminDashboard() {
                 </form>
               )}
 
+              {/* Products Mobile Cards */}
+              <div className="md:hidden space-y-4">
+                {products.map((p) => (
+                  <div key={p.id} className="bg-white border border-orange-50/50 rounded-2xl p-4 shadow-xs">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="flex items-center gap-3 min-w-0">
+                        {p.image_urls && p.image_urls.length > 0 ? (
+                          <img
+                            src={getBackendUrl(p.image_urls[0])}
+                            alt={p.name}
+                            className="w-12 h-12 object-cover rounded-xl border border-slate-100 shrink-0"
+                          />
+                        ) : (
+                          <div className="w-12 h-12 bg-slate-50 rounded-xl flex items-center justify-center text-slate-400 text-[10px] font-medium border border-dashed border-slate-200 shrink-0">
+                            No Img
+                          </div>
+                        )}
+                        <div className="min-w-0">
+                          <p className="font-bold text-slate-800 text-sm truncate">{p.name}</p>
+                          <p className="text-xxs text-slate-400 font-mono truncate">SKU: {p.sku}</p>
+                        </div>
+                      </div>
+                      <span className={`inline-block text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${
+                        p.status === 'active' ? 'bg-green-50 text-green-700' : 'bg-slate-100 text-slate-500'
+                      }`}>
+                        {p.status}
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-3 gap-2 mt-4 text-center">
+                      <div className="bg-slate-50 rounded-xl py-2">
+                        <p className="text-[10px] text-slate-400 uppercase tracking-wider">Category</p>
+                        <p className="text-xs font-semibold text-slate-700 mt-1 truncate">{p.category_name || 'General'}</p>
+                      </div>
+                      <div className="bg-slate-50 rounded-xl py-2">
+                        <p className="text-[10px] text-slate-400 uppercase tracking-wider">Price</p>
+                        <p className="text-xs font-semibold text-orange-600 mt-1">₹{parseFloat(p.price).toFixed(2)}</p>
+                      </div>
+                      <div className="bg-slate-50 rounded-xl py-2">
+                        <p className="text-[10px] text-slate-400 uppercase tracking-wider">Stock</p>
+                        <p className="text-xs font-semibold text-slate-700 mt-1">{p.inventory_quantity}</p>
+                      </div>
+                    </div>
+
+                    <div className="flex justify-end gap-2 mt-4">
+                      <button
+                        onClick={() => handleEditProductClick(p)}
+                        className="px-3 py-2 text-xs font-bold text-orange-700 bg-orange-50 rounded-xl cursor-pointer flex items-center gap-1"
+                      >
+                        <Edit className="w-3.5 h-3.5" />
+                        Edit
+                      </button>
+                      <button
+                        onClick={() => handleDeleteProduct(p.id)}
+                        className="px-3 py-2 text-xs font-bold text-red-600 bg-red-50 rounded-xl cursor-pointer flex items-center gap-1"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                        Delete
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
               {/* Products Table */}
-              <div className="bg-white border border-orange-50/50 rounded-3xl overflow-hidden shadow-xs">
+              <div className="hidden md:block bg-white border border-orange-50/50 rounded-3xl overflow-hidden shadow-xs">
                 <table className="w-full border-collapse text-left text-xs">
                   <thead>
                     <tr className="bg-orange-50/20 text-slate-500 font-semibold border-b border-orange-50/60">

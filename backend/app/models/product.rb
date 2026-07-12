@@ -1,7 +1,9 @@
 class Product < ApplicationRecord
   belongs_to :category
   has_many :reviews, dependent: :destroy
-  has_many :order_items
+  has_many :order_items, dependent: :destroy
+  has_many :cart_items, dependent: :destroy
+  has_many :wishlist_items, dependent: :destroy
 
   # Active Storage attachment for product images
   has_many_attached :images
