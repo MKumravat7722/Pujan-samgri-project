@@ -159,14 +159,10 @@ export default function AdminDashboard() {
         }
       }
 
-      const headers = {
-        'Content-Type': 'multipart/form-data',
-      };
-
       if (editingProductId) {
-        await api.put(`/admin/products/${editingProductId}`, formData, { headers });
+        await api.put(`/admin/products/${editingProductId}`, formData);
       } else {
-        await api.post('/admin/products', formData, { headers });
+        await api.post('/admin/products', formData);
       }
 
       setShowProductForm(false);

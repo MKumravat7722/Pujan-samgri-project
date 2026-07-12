@@ -23,11 +23,8 @@ class Api::V1::Admin::ProductsController < ApplicationController
     product = Product.new(product_params.except(:images, :clear_images))
 
     if product.save
-      if params[:images].present?
-        # Handle uploading multiple images
-        Array(params[:images]).each do |img|
-          product.images.attach(img)
-        end
+      unless attach_images(product)
+        return render json: { errors: product.errors.full_messages }, status: :unprocessable_entity
       end
 
       render json: product.as_json.merge(image_urls: product.image_urls), status: :created
@@ -39,14 +36,10 @@ class Api::V1::Admin::ProductsController < ApplicationController
   # PUT /api/v1/admin/products/:id
   def update
     if @product.update(product_params.except(:images, :clear_images))
-      # If new images are uploaded, append them
-      if params[:images].present?
-        Array(params[:images]).each do |img|
-          @product.images.attach(img)
-        end
+      if params[:images].present? && !attach_images(@product)
+        return render json: { errors: @product.errors.full_messages }, status: :unprocessable_entity
       end
 
-      # Option to clear existing images
       if params[:clear_images] == 'true' || params[:clear_images] == true
         @product.images.purge
       end
@@ -68,6 +61,20 @@ class Api::V1::Admin::ProductsController < ApplicationController
   def set_product
     @product = Product.find_by(id: params[:id])
     render json: { error: 'Product not found' }, status: :not_found unless @product
+  end
+
+  def attach_images(record)
+    return true unless params[:images].present?
+
+    Array(params[:images]).each do |img|
+      next if img.blank? || (img.respond_to?(:size) && img.size.zero?)
+      record.images.attach(img)
+    end
+
+    true
+  rescue StandardError => e
+    record.errors.add(:images, "failed to upload: #{e.message}")
+    false
   end
 
   def product_params
