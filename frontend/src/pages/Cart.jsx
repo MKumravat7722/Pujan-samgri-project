@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Trash2, ShoppingBag, Plus, Minus, ArrowRight, Ticket, Percent } from 'lucide-react';
+import { useLocale } from '../context/LocaleContext';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import api, { getBackendUrl } from '../utils/api';
@@ -8,6 +9,7 @@ import api, { getBackendUrl } from '../utils/api';
 export default function Cart() {
   const { cart, updateQuantity, removeFromCart, cartSubtotal, cartItemCount } = useCart();
   const { isAuthenticated } = useAuth();
+  const { t } = useLocale();
   const navigate = useNavigate();
 
   const [couponCode, setCouponCode] = useState('');
@@ -88,15 +90,15 @@ export default function Cart() {
       <div className="max-w-7xl mx-auto px-4 py-16 text-center">
         <div className="bg-white border border-slate-100 rounded-3xl p-12 max-w-lg mx-auto space-y-6">
           <ShoppingBag className="w-16 h-16 mx-auto text-slate-300" />
-          <h2 className="text-2xl font-bold text-slate-800">Your Shopping Cart is Empty</h2>
+          <h2 className="text-2xl font-bold text-slate-800">{t('cart.emptyTitle')}</h2>
           <p className="text-slate-500 text-sm">
-            Add Pujan Samagri, sweets, or daily groceries to your cart and make your kitchen sacred.
+            {t('cart.emptyDescription')}
           </p>
           <Link
             to="/products"
             className="inline-block bg-orange-600 hover:bg-orange-700 text-white font-semibold px-8 py-3 rounded-full text-sm shadow-md"
           >
-            Start Shopping
+            {t('cart.startShopping')}
           </Link>
         </div>
       </div>
@@ -107,7 +109,7 @@ export default function Cart() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-left">
       <h1 className="text-3xl font-extrabold text-slate-800 mb-8 flex items-center gap-2">
         <ShoppingBag className="w-7 h-7 text-orange-600" />
-        Shopping Cart ({cartItemCount} Items)
+        {t('cart.title')} ({cartItemCount} {t('cart.itemsLabel')})
       </h1>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -162,7 +164,7 @@ export default function Cart() {
                 <button
                   onClick={() => removeFromCart(item.id, product.id)}
                   className="p-2 text-slate-400 hover:text-red-500 rounded-lg hover:bg-red-50 transition-colors cursor-pointer"
-                  title="Remove item"
+                  title={t('cart.removeItem')}
                 >
                   <Trash2 className="w-4.5 h-4.5" />
                 </button>
@@ -177,7 +179,7 @@ export default function Cart() {
           <div className="bg-white border border-orange-50/50 rounded-2xl p-6">
             <h3 className="font-bold text-slate-800 text-sm flex items-center gap-2 mb-4">
               <Ticket className="w-4 h-4 text-orange-600" />
-              Apply Discount Coupon
+              {t('cart.applyCoupon')}
             </h3>
             {appliedCoupon ? (
               <div className="bg-green-50 border border-green-100 rounded-xl p-3.5 flex justify-between items-center text-xs text-green-700">
@@ -189,7 +191,7 @@ export default function Cart() {
                   </div>
                 </div>
                 <button onClick={removeCoupon} className="text-slate-400 hover:text-red-500 font-semibold cursor-pointer">
-                  Remove
+                  {t('cart.remove')}
                 </button>
               </div>
             ) : (
@@ -198,7 +200,7 @@ export default function Cart() {
                   <input
                     type="text"
                     required
-                    placeholder="Enter Coupon Code"
+                    placeholder={t('cart.couponCodePlaceholder')}
                     className="w-full text-xs px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-orange-500"
                     value={couponCode}
                     onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
@@ -208,7 +210,7 @@ export default function Cart() {
                     disabled={validatingCoupon}
                     className="bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs px-4 py-2 rounded-lg disabled:opacity-50 cursor-pointer"
                   >
-                    Apply
+                    {t('cart.apply')}
                   </button>
                 </div>
                 {couponError && <p className="text-xxs text-red-600 font-medium">{couponError}</p>}
@@ -219,25 +221,25 @@ export default function Cart() {
 
           {/* Pricing summary */}
           <div className="bg-white border border-orange-50/50 rounded-2xl p-6 space-y-4">
-            <h3 className="font-bold text-slate-800 text-sm pb-3 border-b border-orange-50/65">Order Summary</h3>
+            <h3 className="font-bold text-slate-800 text-sm pb-3 border-b border-orange-50/65">{t('cart.orderSummary')}</h3>
 
             <div className="space-y-3.5 text-sm text-slate-600">
               <div className="flex justify-between">
-                <span>Subtotal</span>
+                <span>{t('cart.subtotal')}</span>
                 <span className="font-bold text-slate-800">₹{cartSubtotal.toFixed(2)}</span>
               </div>
 
               {discountAmount > 0 && (
                 <div className="flex justify-between text-green-600">
-                  <span>Coupon Discount</span>
+                  <span>{t('cart.couponDiscount')}</span>
                   <span>-₹{discountAmount.toFixed(2)}</span>
                 </div>
               )}
 
               <div className="flex justify-between">
-                <span>Shipping Fee</span>
+                <span>{t('cart.shippingFee')}</span>
                 <span className="font-bold text-slate-800">
-                  {shippingFee === 0 ? 'FREE' : `₹${shippingFee.toFixed(2)}`}
+                  {shippingFee === 0 ? t('common.free') : `₹${shippingFee.toFixed(2)}`}
                 </span>
               </div>
               {shippingFee > 0 && (
@@ -245,7 +247,7 @@ export default function Cart() {
               )}
 
               <div className="border-t border-slate-100 pt-3.5 flex justify-between font-bold text-base text-slate-800">
-                <span>Grand Total</span>
+                <span>{t('cart.totalPayable')}</span>
                 <span className="text-orange-600">₹{totalAmount.toFixed(2)}</span>
               </div>
             </div>
@@ -254,7 +256,7 @@ export default function Cart() {
               onClick={handleProceedToCheckout}
               className="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-3.5 rounded-full text-sm flex items-center justify-center space-x-2 shadow-md transition-transform hover:scale-[1.01] mt-6 cursor-pointer"
             >
-              <span>Proceed to Checkout</span>
+              <span>{t('cart.proceedToCheckout')}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>

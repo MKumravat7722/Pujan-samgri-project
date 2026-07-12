@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Mail, Phone, MapPin } from 'lucide-react';
+import { useLocale } from '../context/LocaleContext';
 
 const Facebook = (props) => (
   <svg
@@ -56,6 +57,8 @@ const Twitter = (props) => (
 
 
 export default function Footer() {
+  const { t } = useLocale();
+
   return (
     <footer className="bg-slate-900 text-slate-300 mt-auto border-t-4 border-orange-500">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -63,10 +66,10 @@ export default function Footer() {
           {/* Col 1: About */}
           <div className="space-y-4">
             <span className="text-2xl font-bold bg-gradient-to-r from-orange-500 to-amber-400 bg-clip-text text-transparent">
-              Kumrawat Store
+              {t('footer.title')}
             </span>
             <p className="text-slate-400 text-sm leading-relaxed">
-              Your one-stop destination for authentic Pujan Samagri, fresh Puja flowers, organic groceries, pure cow ghee, and festival staples. Bringing tradition and purity to your doorstep.
+              {t('footer.description')}
             </p>
             <div className="flex space-x-4 pt-2">
               <a href="#" className="hover:text-orange-500 transition-colors"><Facebook className="w-5 h-5" /></a>
@@ -77,29 +80,29 @@ export default function Footer() {
 
           {/* Col 2: Quick Links */}
           <div>
-            <h3 className="text-white font-semibold text-sm tracking-wider uppercase mb-4">Quick Links</h3>
+            <h3 className="text-white font-semibold text-sm tracking-wider uppercase mb-4">{t('footer.quickLinks')}</h3>
             <ul className="space-y-2 text-sm">
-              <li><Link to="/products" className="hover:text-orange-500 transition-colors">Shop All Products</Link></li>
-              <li><Link to="/blog" className="hover:text-orange-500 transition-colors">Articles & Blog</Link></li>
-              <li><Link to="/about" className="hover:text-orange-500 transition-colors">About Us</Link></li>
-              <li><Link to="/contact" className="hover:text-orange-500 transition-colors">Contact Us</Link></li>
-              <li><Link to="/faq" className="hover:text-orange-500 transition-colors">FAQ</Link></li>
+              <li><Link to="/products" className="hover:text-orange-500 transition-colors">{t('footer.shopAllProducts')}</Link></li>
+              <li><Link to="/blog" className="hover:text-orange-500 transition-colors">{t('footer.articlesBlog')}</Link></li>
+              <li><Link to="/about" className="hover:text-orange-500 transition-colors">{t('footer.aboutUs')}</Link></li>
+              <li><Link to="/contact" className="hover:text-orange-500 transition-colors">{t('footer.contactUs')}</Link></li>
+              <li><Link to="/faq" className="hover:text-orange-500 transition-colors">{t('footer.faq')}</Link></li>
             </ul>
           </div>
 
           {/* Col 3: Customer Policies */}
           <div>
-            <h3 className="text-white font-semibold text-sm tracking-wider uppercase mb-4">Customer Policies</h3>
+            <h3 className="text-white font-semibold text-sm tracking-wider uppercase mb-4">{t('footer.customerPolicies')}</h3>
             <ul className="space-y-2 text-sm">
-              <li><Link to="/privacy" className="hover:text-orange-500 transition-colors">Privacy Policy</Link></li>
-              <li><Link to="/terms" className="hover:text-orange-500 transition-colors">Terms & Conditions</Link></li>
-              <li><Link to="/return" className="hover:text-orange-500 transition-colors">Return & Refund Policy</Link></li>
+              <li><Link to="/privacy" className="hover:text-orange-500 transition-colors">{t('footer.privacyPolicy')}</Link></li>
+              <li><Link to="/terms" className="hover:text-orange-500 transition-colors">{t('footer.termsConditions')}</Link></li>
+              <li><Link to="/return" className="hover:text-orange-500 transition-colors">{t('footer.returnPolicy')}</Link></li>
             </ul>
           </div>
 
           {/* Col 4: Contact info */}
           <div className="space-y-3">
-            <h3 className="text-white font-semibold text-sm tracking-wider uppercase mb-4">Contact Info</h3>
+            <h3 className="text-white font-semibold text-sm tracking-wider uppercase mb-4">{t('footer.contactInfo')}</h3>
             <div className="flex items-start space-x-3 text-sm">
               <MapPin className="w-5 h-5 text-orange-500 shrink-0 mt-0.5" />
               <span> Sonkach Road, Near Baba Market, Pipalrawan, MP - 455118</span>
@@ -117,7 +120,7 @@ export default function Footer() {
 
         <div className="border-t border-slate-800 mt-12 pt-6 text-center text-xs text-slate-500 flex flex-col sm:flex-row justify-between items-center gap-4">
           <span>&copy; {new Date().getFullYear()} Kumrawat Store. All rights reserved.</span>
-          <span>Made with purity & devotion in India</span>
+          <span>{t('footer.madeWith')}</span>
         </div>
       </div>
     </footer>

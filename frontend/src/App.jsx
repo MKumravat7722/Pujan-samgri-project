@@ -9,6 +9,7 @@ import { WishlistProvider } from './context/WishlistContext';
 // Components
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import { LocaleProvider } from './context/LocaleContext';
 
 // Pages
 import Home from './pages/Home';
@@ -115,7 +116,9 @@ export default function App() {
     <AuthProvider>
       <CartProvider>
         <WishlistProvider>
-          <AppContent />
+          <LocaleProvider>
+            <AppContent />
+          </LocaleProvider>
         </WishlistProvider>
       </CartProvider>
     </AuthProvider>

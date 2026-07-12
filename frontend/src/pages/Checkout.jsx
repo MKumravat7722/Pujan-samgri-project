@@ -2,10 +2,12 @@ import React, { useEffect, useState } from 'react';
 import { useLocation, useNavigate, Link } from 'react-router-dom';
 import { CreditCard, Truck, MapPin, Plus, CheckCircle2, ChevronRight, AlertCircle } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { useLocale } from '../context/LocaleContext';
 import api from '../utils/api';
 import Loader from '../components/Loader';
 
 export default function Checkout() {
+  const { t } = useLocale();
   const { cart, cartSubtotal, cartItemCount, clearCart } = useCart();
   const location = useLocation();
   const navigate = useNavigate();
@@ -133,15 +135,15 @@ export default function Checkout() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-left">
       {/* Breadcrumbs */}
       <div className="flex items-center space-x-2 text-xs text-slate-400 mb-6">
-        <Link to="/cart" className="hover:text-slate-600">Cart</Link>
+        <Link to="/cart" className="hover:text-slate-600">{t('checkout.breadcrumbCart')}</Link>
         <ChevronRight className="w-3 h-3" />
-        <span className="text-slate-600 font-medium">Checkout Details</span>
+        <span className="text-slate-600 font-medium">{t('checkout.breadcrumbCheckout')}</span>
       </div>
 
-      <h1 className="text-3xl font-extrabold text-slate-800 mb-4">Checkout Securely</h1>
+      <h1 className="text-3xl font-extrabold text-slate-800 mb-4">{t('checkout.heading')}</h1>
       <div className="bg-orange-50 text-orange-800 p-4 rounded-2xl border border-orange-200 mb-8 break-words leading-6 text-sm sm:text-base">
-        <p className="font-semibold mb-1">Online payment is temporarily disabled.</p>
-        <p>All orders are currently processed as Cash on Delivery (COD). Please pay cash when your order arrives.</p>
+        <p className="font-semibold mb-1">{t('checkout.codNoticeTitle')}</p>
+        <p>{t('checkout.codNoticeDescription')}</p>
       </div>
 
       {error && (
@@ -159,13 +161,13 @@ export default function Checkout() {
             <div className="flex justify-between items-center mb-4">
               <h3 className="font-bold text-slate-800 text-base flex items-center gap-2">
                 <MapPin className="w-5 h-5 text-orange-600" />
-                Shipping Address
+                  {t('checkout.shippingAddress')}
               </h3>
               <button
                 onClick={() => setShowAddressForm(!showAddressForm)}
                 className="text-xs font-bold text-orange-600 hover:text-orange-700 flex items-center gap-1 cursor-pointer"
               >
-                <Plus className="w-4 h-4" /> Add Address
+                <Plus className="w-4 h-4" /> {t('checkout.addAddress')}
               </button>
             </div>
 
@@ -174,51 +176,51 @@ export default function Checkout() {
               <form onSubmit={handleAddAddress} className="bg-slate-50 border border-slate-100 rounded-xl p-4 mb-4 space-y-4 text-xs">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="sm:col-span-2">
-                    <label className="block font-semibold mb-1 text-slate-600">Street Address</label>
+                    <label className="block font-semibold mb-1 text-slate-600">{t('checkout.streetAddress')}</label>
                     <input
                       type="text"
                       required
-                      placeholder="Flat/House No., Street Name"
+                        placeholder={t('checkout.streetAddressPlaceholder')}
                       className="w-full p-2 border border-slate-200 rounded-lg text-xs"
                       value={newStreet}
                       onChange={(e) => setNewStreet(e.target.value)}
                     />
                   </div>
                   <div>
-                    <label className="block font-semibold mb-1 text-slate-600">City</label>
+                    <label className="block font-semibold mb-1 text-slate-600">{t('checkout.city')}</label>
                     <input
                       type="text"
                       required
-                      placeholder="e.g. New Delhi"
+                        placeholder={t('checkout.cityPlaceholder')}
                       className="w-full p-2 border border-slate-200 rounded-lg text-xs"
                       value={newCity}
                       onChange={(e) => setNewCity(e.target.value)}
                     />
                   </div>
                   <div>
-                    <label className="block font-semibold mb-1 text-slate-600">State</label>
+                    <label className="block font-semibold mb-1 text-slate-600">{t('checkout.state')}</label>
                     <input
                       type="text"
                       required
-                      placeholder="e.g. Delhi"
+                        placeholder={t('checkout.statePlaceholder')}
                       className="w-full p-2 border border-slate-200 rounded-lg text-xs"
                       value={newState}
                       onChange={(e) => setNewState(e.target.value)}
                     />
                   </div>
                   <div>
-                    <label className="block font-semibold mb-1 text-slate-600">Postal Code (ZIP)</label>
+                    <label className="block font-semibold mb-1 text-slate-600">{t('checkout.postalCode')}</label>
                     <input
                       type="text"
                       required
-                      placeholder="6 digits"
+                        placeholder={t('checkout.postalCodePlaceholder')}
                       className="w-full p-2 border border-slate-200 rounded-lg text-xs"
                       value={newZip}
                       onChange={(e) => setNewZip(e.target.value)}
                     />
                   </div>
                   <div>
-                    <label className="block font-semibold mb-1 text-slate-600">Country</label>
+                    <label className="block font-semibold mb-1 text-slate-600">{t('checkout.country')}</label>
                     <input
                       type="text"
                       required
@@ -238,7 +240,7 @@ export default function Checkout() {
                     className="rounded text-orange-600 focus:ring-orange-500"
                   />
                   <label htmlFor="isDefault" className="text-slate-600 font-semibold cursor-pointer">
-                    Set as default address
+                    {t('checkout.setAsDefault')}
                   </label>
                 </div>
 
@@ -248,13 +250,13 @@ export default function Checkout() {
                     onClick={() => setShowAddressForm(false)}
                     className="px-3 py-1.5 border border-slate-200 rounded-lg font-bold text-slate-500 cursor-pointer"
                   >
-                    Cancel
+                    {t('checkout.cancel')}
                   </button>
                   <button
                     type="submit"
                     className="px-3 py-1.5 bg-orange-600 text-white rounded-lg font-bold hover:bg-orange-700 cursor-pointer"
                   >
-                    Save Address
+                    {t('checkout.saveAddress')}
                   </button>
                 </div>
               </form>
@@ -263,7 +265,7 @@ export default function Checkout() {
             {/* Address List */}
             {addresses.length === 0 ? (
               <p className="text-sm text-slate-500 bg-slate-50 p-4 rounded-xl text-center border border-dashed border-slate-200">
-                No addresses saved yet. Please add a shipping address.
+                {t('checkout.noAddressFound')}
               </p>
             ) : (
               <div className="space-y-3">
@@ -289,7 +291,7 @@ export default function Checkout() {
                       <p>{addr.country}</p>
                       {addr.is_default && (
                         <span className="inline-block bg-orange-100 text-orange-800 text-[10px] font-bold px-1.5 py-0.5 rounded mt-1.5">
-                          Default
+                            {t('checkout.default')}
                         </span>
                       )}
                     </div>
@@ -304,12 +306,12 @@ export default function Checkout() {
           <div className="bg-white border border-orange-50/50 rounded-2xl p-6">
             <h3 className="font-bold text-slate-800 text-base flex items-center gap-2 mb-4">
               <CreditCard className="w-5 h-5 text-orange-600" />
-              Payment Method
+              {t('checkout.paymentMethod')}
             </h3>
             <div className="bg-orange-50 border border-orange-200 rounded-2xl p-4 text-slate-800 text-sm">
-              <p className="font-bold mb-2">Payment Method</p>
-              <p className="mb-1">Cash on Delivery (COD) is the only available payment option right now.</p>
-              <p className="text-slate-600">Online payment methods are temporarily disabled. Please pay with cash when your order is delivered.</p>
+              <p className="font-bold mb-2">{t('checkout.paymentMethod')}</p>
+              <p className="mb-1">{t('checkout.codOnlyNotice')}</p>
+              <p className="text-slate-600">{t('checkout.codDescription')}</p>
             </div>
 
             {/*
@@ -396,13 +398,13 @@ export default function Checkout() {
         {/* Right column: Order Items & Pricing Details */}
         <div className="lg:col-span-1 space-y-6">
           <div className="bg-white border border-orange-50/50 rounded-2xl p-6">
-            <h3 className="font-bold text-slate-800 text-sm pb-3 border-b border-orange-50/65">Checkout Items</h3>
+            <h3 className="font-bold text-slate-800 text-sm pb-3 border-b border-orange-50/65">{t('cart.orderSummary')}</h3>
             <div className="divide-y divide-slate-50 max-h-[220px] overflow-y-auto pr-2 mb-4">
               {cart.map((item) => (
                 <div key={item.id} className="py-3 flex justify-between items-center text-xs">
                   <div className="min-w-0 pr-4 text-left">
                     <p className="font-bold text-slate-800 truncate">{item.product.name}</p>
-                    <p className="text-slate-400">Qty: {item.quantity}</p>
+                    <p className="text-slate-400">{t('cart.itemsLabel')}: {item.quantity}</p>
                   </div>
                   <span className="font-bold text-slate-700">₹{(item.product.price * item.quantity).toFixed(2)}</span>
                 </div>
@@ -411,26 +413,26 @@ export default function Checkout() {
 
             <div className="space-y-3.5 text-xs text-slate-600 border-t border-slate-100 pt-4">
               <div className="flex justify-between">
-                <span>Subtotal</span>
+                <span>{t('checkout.subtotal')}</span>
                 <span className="font-bold text-slate-800">₹{cartSubtotal.toFixed(2)}</span>
               </div>
 
               {discountAmount > 0 && (
                 <div className="flex justify-between text-green-600">
-                  <span>Coupon ({couponCode})</span>
+                  <span>{t('cart.couponDiscount')} ({couponCode})</span>
                   <span>-₹{discountAmount.toFixed(2)}</span>
                 </div>
               )}
 
               <div className="flex justify-between">
-                <span>Shipping Fee</span>
+                <span>{t('checkout.shippingFee')}</span>
                 <span className="font-bold text-slate-800">
-                  {shippingFee === 0 ? 'FREE' : `₹${shippingFee.toFixed(2)}`}
+                  {shippingFee === 0 ? t('common.free') : `₹${shippingFee.toFixed(2)}`}
                 </span>
               </div>
 
               <div className="border-t border-slate-100 pt-3.5 flex justify-between font-bold text-sm text-slate-800">
-                <span>Grand Total</span>
+                <span>{t('checkout.grandTotal')}</span>
                 <span className="text-orange-600 text-base">₹{totalAmount.toFixed(2)}</span>
               </div>
             </div>
@@ -440,9 +442,9 @@ export default function Checkout() {
               disabled={placingOrder || addresses.length === 0}
               className="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-3.5 rounded-full text-sm mt-6 flex items-center justify-center space-x-2 shadow-md transition-all hover:scale-[1.01] disabled:opacity-50 cursor-pointer"
             >
-              <span>{placingOrder ? 'Processing...' : 'Place Order'}</span>
+              <span>{placingOrder ? t('common.processing') : t('checkout.placeOrder')}</span>
             </button>
-            <p className="mt-3 text-center text-xs text-orange-700 sm:text-sm">COD only for now — online payment is disabled temporarily.</p>
+            <p className="mt-3 text-center text-xs text-orange-700 sm:text-sm">{t('checkout.codOnlyNote')}</p>
           </div>
         </div>
       </div>

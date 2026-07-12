@@ -4,11 +4,13 @@ import { ShoppingCart, Heart, Search, User, Menu, X, LogOut, LayoutDashboard, Ma
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
+import { useLocale } from '../context/LocaleContext';
 
 export default function Navbar() {
   const { user, logout, isAdmin, isAuthenticated } = useAuth();
   const { cartItemCount } = useCart();
   const { wishlist } = useWishlist();
+  const { locale, setLocale, t } = useLocale();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -47,7 +49,7 @@ export default function Navbar() {
           <form onSubmit={handleSearchSubmit} className="hidden md:flex flex-1 max-w-md mx-8 relative">
             <input
               type="text"
-              placeholder="Search pujan samagri, ghee, pulses..."
+              placeholder={t('navbar.searchPlaceholder')}
               className="w-full pl-10 pr-4 py-2 border border-slate-200 rounded-full focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent text-sm"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -58,10 +60,10 @@ export default function Navbar() {
           {/* Action Icons Desktop */}
           <div className="hidden md:flex items-center space-x-6">
             <Link to="/products" className="text-slate-600 hover:text-orange-600 font-medium text-sm">
-              All Products
+              {t('navbar.allProducts')}
             </Link>
             <Link to="/blog" className="text-slate-600 hover:text-orange-600 font-medium text-sm">
-              Blog
+              {t('navbar.blog')}
             </Link>
 
             <Link to="/wishlist" className="relative text-slate-600 hover:text-orange-600 transition-colors">
@@ -81,6 +83,16 @@ export default function Navbar() {
                 </span>
               )}
             </Link>
+
+            <select
+              value={locale}
+              onChange={(e) => setLocale(e.target.value)}
+              className="border border-slate-200 rounded-full text-slate-600 text-xs px-3 py-1 bg-white focus:outline-none focus:ring-2 focus:ring-orange-500"
+              aria-label={t('common.languageLabel')}
+            >
+              <option value="en">{t('common.english')}</option>
+              <option value="hi">{t('common.hindi')}</option>
+            </select>
 
             {/* Profile Dropdown */}
             {isAuthenticated ? (
@@ -102,7 +114,7 @@ export default function Navbar() {
                         className="flex items-center px-4 py-2 text-sm text-slate-700 hover:bg-orange-50 hover:text-orange-700"
                       >
                         <LayoutDashboard className="w-4 h-4 mr-2" />
-                        Admin Panel
+                        {t('navbar.adminPanel')}
                       </Link>
                     )}
                     <Link
@@ -111,7 +123,7 @@ export default function Navbar() {
                       className="flex items-center px-4 py-2 text-sm text-slate-700 hover:bg-orange-50 hover:text-orange-700"
                     >
                       <User className="w-4 h-4 mr-2" />
-                      My Profile
+                      {t('navbar.myProfile')}
                     </Link>
                     <Link
                       to="/orders"
@@ -119,7 +131,7 @@ export default function Navbar() {
                       className="flex items-center px-4 py-2 text-sm text-slate-700 hover:bg-orange-50 hover:text-orange-700"
                     >
                       <MapPin className="w-4 h-4 mr-2" />
-                      Order History
+                      {t('navbar.orderHistory')}
                     </Link>
                     <hr className="border-slate-100" />
                     <button
@@ -130,7 +142,7 @@ export default function Navbar() {
                       className="flex w-full items-center px-4 py-2 text-sm text-red-600 hover:bg-red-50 text-left cursor-pointer"
                     >
                       <LogOut className="w-4 h-4 mr-2" />
-                      Log Out
+                      {t('navbar.logOut')}
                     </button>
                   </div>
                 )}
@@ -140,7 +152,7 @@ export default function Navbar() {
                 to="/login"
                 className="bg-gradient-to-r from-orange-600 to-amber-500 hover:from-orange-700 hover:to-amber-600 text-white px-5 py-2 rounded-full text-sm font-medium transition-all shadow-xs"
               >
-                Sign In
+                {t('navbar.signIn')}
               </Link>
             )}
           </div>
@@ -180,7 +192,7 @@ export default function Navbar() {
           <form onSubmit={handleSearchSubmit} className="relative w-full">
             <input
               type="text"
-              placeholder="Search pujan samagri..."
+              placeholder={t('navbar.searchPlaceholderMobile')}
               className="w-full pl-10 pr-4 py-2 border border-slate-200 rounded-full focus:outline-none focus:ring-2 focus:ring-orange-500 text-sm"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -193,15 +205,30 @@ export default function Navbar() {
             onClick={() => setMobileMenuOpen(false)}
             className="block text-slate-600 hover:text-orange-600 font-medium py-1.5 text-sm"
           >
-            All Products
+            {t('navbar.allProducts')}
           </Link>
           <Link
             to="/blog"
             onClick={() => setMobileMenuOpen(false)}
             className="block text-slate-600 hover:text-orange-600 font-medium py-1.5 text-sm"
           >
-            Blog
+            {t('navbar.blog')}
           </Link>
+
+          <div className="border border-slate-200 rounded-full overflow-hidden">
+            <select
+              value={locale}
+              onChange={(e) => {
+                setLocale(e.target.value);
+                setMobileMenuOpen(false);
+              }}
+              className="w-full text-slate-600 text-sm px-3 py-2 bg-white"
+              aria-label={t('common.languageLabel')}
+            >
+              <option value="en">{t('common.english')}</option>
+              <option value="hi">{t('common.hindi')}</option>
+            </select>
+          </div>
 
           {isAuthenticated ? (
             <>
@@ -235,7 +262,7 @@ export default function Navbar() {
                 }}
                 className="block w-full text-left text-red-600 font-medium py-1.5 text-sm cursor-pointer"
               >
-                Log Out
+                {t('navbar.logOut')}
               </button>
             </>
           ) : (
@@ -244,7 +271,7 @@ export default function Navbar() {
               onClick={() => setMobileMenuOpen(false)}
               className="block text-center bg-orange-600 text-white py-2 rounded-full text-sm font-medium"
             >
-              Sign In
+              {t('navbar.signIn')}
             </Link>
           )}
         </div>

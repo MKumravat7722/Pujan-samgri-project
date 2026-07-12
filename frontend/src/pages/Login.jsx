@@ -2,8 +2,10 @@ import React, { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Mail, Lock, LogIn } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { useLocale } from '../context/LocaleContext';
 
 export default function Login() {
+  const { t } = useLocale();
   const { login } = useAuth();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -23,7 +25,7 @@ export default function Login() {
       await login(email, password);
       navigate(redirect);
     } catch (err) {
-      setError(err.response?.data?.error || 'Invalid email or password. Please try again.');
+      setError(err.response?.data?.error || t('login.invalidCredentials'));
     } finally {
       setLoading(false);
     }
@@ -33,9 +35,9 @@ export default function Login() {
     <div className="min-h-[70vh] flex items-center justify-center px-4 sm:px-6 lg:px-8 py-12">
       <div className="max-w-md w-full space-y-8 bg-white p-8 border border-orange-50/50 rounded-3xl shadow-xs text-left">
         <div className="text-center">
-          <h2 className="text-3xl font-extrabold text-slate-800">Welcome Back</h2>
+          <h2 className="text-3xl font-extrabold text-slate-800">{t('login.welcomeBack')}</h2>
           <p className="mt-2 text-sm text-slate-500">
-            Sign in to access your orders, cart, and wishlist
+            {t('login.description')}
           </p>
         </div>
 
@@ -48,12 +50,12 @@ export default function Login() {
         <form className="mt-8 space-y-6 text-xs" onSubmit={handleSubmit}>
           <div className="space-y-4">
             <div>
-              <label className="block text-slate-500 mb-1 font-semibold">Email Address</label>
+              <label className="block text-slate-500 mb-1 font-semibold">{t('login.email')}</label>
               <div className="relative">
                 <input
                   type="email"
                   required
-                  placeholder="name@example.com"
+                  placeholder={t('login.emailPlaceholder')}
                   className="w-full pl-9 pr-3 py-2.5 border border-slate-200 rounded-lg text-xs focus:ring-2 focus:ring-orange-500 focus:outline-none"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -64,16 +66,16 @@ export default function Login() {
 
             <div>
               <div className="flex justify-between items-center mb-1">
-                <label className="block text-slate-500 font-semibold">Password</label>
+                <label className="block text-slate-500 font-semibold">{t('login.password')}</label>
                 <Link to="/forgot-password" className="text-xxs text-orange-600 font-bold hover:underline">
-                  Forgot password?
+                  {t('login.forgotPassword')}
                 </Link>
               </div>
               <div className="relative">
                 <input
                   type="password"
                   required
-                  placeholder="••••••••"
+                  placeholder={t('login.passwordPlaceholder')}
                   className="w-full pl-9 pr-3 py-2.5 border border-slate-200 rounded-lg text-xs focus:ring-2 focus:ring-orange-500 focus:outline-none"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -89,15 +91,15 @@ export default function Login() {
             className="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 rounded-full text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
           >
             <LogIn className="w-4.5 h-4.5" />
-            <span>{loading ? 'Signing In...' : 'Sign In'}</span>
+            <span>{loading ? t('common.processing') : t('login.signIn')}</span>
           </button>
         </form>
 
         <div className="text-center pt-4 border-t border-slate-50">
           <p className="text-xs text-slate-500">
-            Don't have an account?{' '}
+            {t('register.alreadyHave')}{' '}
             <Link to={`/register?redirect=${encodeURIComponent(redirect)}`} className="text-orange-600 font-bold hover:underline">
-              Create one now
+              {t('register.signIn')}
             </Link>
           </p>
         </div>

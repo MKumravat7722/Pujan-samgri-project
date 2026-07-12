@@ -2,8 +2,10 @@ import React, { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { User, Mail, Phone, Lock, UserPlus } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { useLocale } from '../context/LocaleContext';
 
 export default function Register() {
+  const { t } = useLocale();
   const { register } = useAuth();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -22,7 +24,7 @@ export default function Register() {
     setError('');
 
     if (password !== passwordConfirmation) {
-      setError('Passwords do not match.');
+      setError(t('register.passwordsNotMatch'));
       return;
     }
 
@@ -41,9 +43,9 @@ export default function Register() {
     <div className="min-h-[70vh] flex items-center justify-center px-4 sm:px-6 lg:px-8 py-12">
       <div className="max-w-md w-full space-y-8 bg-white p-8 border border-orange-50/50 rounded-3xl shadow-xs text-left">
         <div className="text-center">
-          <h2 className="text-3xl font-extrabold text-slate-800">Create Account</h2>
+          <h2 className="text-3xl font-extrabold text-slate-800">{t('register.createAccount')}</h2>
           <p className="mt-2 text-sm text-slate-500">
-            Sign up to order organic groceries & puja items
+            {t('register.description')}
           </p>
         </div>
 
@@ -56,12 +58,12 @@ export default function Register() {
         <form className="mt-8 space-y-6 text-xs" onSubmit={handleSubmit}>
           <div className="space-y-4">
             <div>
-              <label className="block text-slate-500 mb-1 font-semibold">Full Name</label>
+              <label className="block text-slate-500 mb-1 font-semibold">{t('register.fullName')}</label>
               <div className="relative">
                 <input
                   type="text"
                   required
-                  placeholder="e.g. Mohit Sharma"
+                    placeholder={t('register.namePlaceholder')}
                   className="w-full pl-9 pr-3 py-2.5 border border-slate-200 rounded-lg text-xs focus:ring-2 focus:ring-orange-500 focus:outline-none"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
@@ -71,12 +73,12 @@ export default function Register() {
             </div>
 
             <div>
-              <label className="block text-slate-500 mb-1 font-semibold">Email Address</label>
+              <label className="block text-slate-500 mb-1 font-semibold">{t('register.email')}</label>
               <div className="relative">
                 <input
                   type="email"
                   required
-                  placeholder="name@example.com"
+                    placeholder={t('register.emailPlaceholder')}
                   className="w-full pl-9 pr-3 py-2.5 border border-slate-200 rounded-lg text-xs focus:ring-2 focus:ring-orange-500 focus:outline-none"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -86,12 +88,12 @@ export default function Register() {
             </div>
 
             <div>
-              <label className="block text-slate-500 mb-1 font-semibold">Phone Number</label>
+              <label className="block text-slate-500 mb-1 font-semibold">{t('register.phoneNumber')}</label>
               <div className="relative">
                 <input
                   type="tel"
                   required
-                  placeholder="9876543210"
+                    placeholder={t('register.phonePlaceholder')}
                   className="w-full pl-9 pr-3 py-2.5 border border-slate-200 rounded-lg text-xs focus:ring-2 focus:ring-orange-500 focus:outline-none"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
@@ -101,12 +103,12 @@ export default function Register() {
             </div>
 
             <div>
-              <label className="block text-slate-500 mb-1 font-semibold">Password</label>
+              <label className="block text-slate-500 mb-1 font-semibold">{t('register.password')}</label>
               <div className="relative">
                 <input
                   type="password"
                   required
-                  placeholder="••••••••"
+                    placeholder={t('register.passwordPlaceholder')}
                   className="w-full pl-9 pr-3 py-2.5 border border-slate-200 rounded-lg text-xs focus:ring-2 focus:ring-orange-500 focus:outline-none"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -116,12 +118,12 @@ export default function Register() {
             </div>
 
             <div>
-              <label className="block text-slate-500 mb-1 font-semibold">Confirm Password</label>
+              <label className="block text-slate-500 mb-1 font-semibold">{t('register.confirmPassword')}</label>
               <div className="relative">
                 <input
                   type="password"
                   required
-                  placeholder="••••••••"
+                    placeholder={t('register.confirmPasswordPlaceholder')}
                   className="w-full pl-9 pr-3 py-2.5 border border-slate-200 rounded-lg text-xs focus:ring-2 focus:ring-orange-500 focus:outline-none"
                   value={passwordConfirmation}
                   onChange={(e) => setPasswordConfirmation(e.target.value)}
@@ -137,15 +139,15 @@ export default function Register() {
             className="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 rounded-full text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
           >
             <UserPlus className="w-4.5 h-4.5" />
-            <span>{loading ? 'Creating Account...' : 'Register'}</span>
+            <span>{loading ? t('common.processing') : t('register.register')}</span>
           </button>
         </form>
 
         <div className="text-center pt-4 border-t border-slate-50">
           <p className="text-xs text-slate-500">
-            Already have an account?{' '}
+            {t('register.alreadyHave')}{' '}
             <Link to={`/login?redirect=${encodeURIComponent(redirect)}`} className="text-orange-600 font-bold hover:underline">
-              Sign In
+              {t('register.signIn')}
             </Link>
           </p>
         </div>
