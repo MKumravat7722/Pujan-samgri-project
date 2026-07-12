@@ -51,7 +51,7 @@ export default function StaticPages() {
                   <MapPin className="w-5 h-5 text-orange-600 shrink-0" />
                   <div>
                     <p className="font-bold text-slate-800">Head Office</p>
-                    <p>Sonckach Road, Near Baba Market, Pipalrawan, MP - 455118</p>
+                    <p>Sonkach Road, Near Baba Market, Pipalrawan, MP - 455118</p>
                   </div>
                 </div>
                 <div className="flex items-center space-x-3">

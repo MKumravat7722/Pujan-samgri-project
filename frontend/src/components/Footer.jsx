@@ -102,7 +102,7 @@ export default function Footer() {
             <h3 className="text-white font-semibold text-sm tracking-wider uppercase mb-4">Contact Info</h3>
             <div className="flex items-start space-x-3 text-sm">
               <MapPin className="w-5 h-5 text-orange-500 shrink-0 mt-0.5" />
-              <span> Sonckach Road, Near Baba Market, Pipalrawan, MP - 455118</span>
+              <span> Sonkach Road, Near Baba Market, Pipalrawan, MP - 455118</span>
             </div>
             <div className="flex items-center space-x-3 text-sm">
               <Phone className="w-5 h-5 text-orange-500 shrink-0" />
