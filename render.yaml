@@ -16,6 +16,7 @@ services:
     dockerContext: ./backend
     plan: free
     healthCheckPath: /up
+    releaseCommand: bundle exec rails db:migrate RAILS_ENV=production
     # Note: On Render Free tier, persistent disks are not supported.
     # To persist uploaded images across redeploys, you can configure AWS S3, Cloudinary, or use a paid plan with a Disk.
     envVars:

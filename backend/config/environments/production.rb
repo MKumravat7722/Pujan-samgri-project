@@ -47,7 +47,8 @@ Rails.application.configure do
   config.cache_store = :solid_cache_store
 
   # Replace the default in-process and non-durable queuing backend for Active Job.
-  config.active_job.queue_adapter = :solid_queue
+  # Allow switching to inline jobs for quick testing by setting INLINE_JOBS=true in the environment.
+  config.active_job.queue_adapter = ENV['INLINE_JOBS'] == 'true' ? :inline : :solid_queue
   config.solid_queue.connects_to = { database: { writing: :queue } }
 
   # Ignore bad email addresses and do not raise email delivery errors.
