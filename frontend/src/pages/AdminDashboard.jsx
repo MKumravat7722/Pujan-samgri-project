@@ -169,7 +169,13 @@ export default function AdminDashboard() {
       resetProductForm();
       loadProducts();
     } catch (err) {
-      alert(err.response?.data?.errors?.join(', ') || 'Failed to save product');
+      console.error('Product save error:', err);
+      const errorMsg = err.response?.data?.errors?.join(', ') || 
+                       err.response?.data?.error ||
+                       err.message ||
+                       'Failed to save product';
+      alert(`Error: ${errorMsg}`);
+      setError(errorMsg);
     }
   };
 
