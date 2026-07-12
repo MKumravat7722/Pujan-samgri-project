@@ -16,9 +16,10 @@ class Product < ApplicationRecord
   before_save :adjust_status_based_on_inventory
 
   scope :active, -> { where(status: 'active') }
-  scope :featured, -> { active.where(featured: true) }
-  scope :best_selling, -> { active.where(best_selling: true) }
-  scope :new_arrivals, -> { active.where(new_arrival: true) }
+  scope :visible_to_customers, -> { where(status: %w[active out_of_stock]) }
+  scope :featured, -> { visible_to_customers.where(featured: true) }
+  scope :best_selling, -> { visible_to_customers.where(best_selling: true) }
+  scope :new_arrivals, -> { visible_to_customers.where(new_arrival: true) }
 
   # Fetch image URLs
   def image_urls

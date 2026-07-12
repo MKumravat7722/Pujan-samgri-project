@@ -3,7 +3,7 @@ class Api::V1::ProductsController < ApplicationController
 
   # GET /api/v1/products
   def index
-    products = Product.active
+    products = Product.visible_to_customers
 
     # Filter by category slug or id
     if params[:category].present?
@@ -63,14 +63,14 @@ class Api::V1::ProductsController < ApplicationController
 
   # GET /api/v1/products/:slug_or_id
   def show
-    product = Product.active.find_by(slug: params[:id]) || Product.active.find_by(id: params[:id])
+    product = Product.visible_to_customers.find_by(slug: params[:id]) || Product.visible_to_customers.find_by(id: params[:id])
     
     if product
       reviews = product.reviews.includes(:user).order(created_at: :desc).map do |review|
         review.as_json.merge(user_name: review.user.name)
       end
 
-      related_products = Product.active.where(category_id: product.category_id)
+      related_products = Product.visible_to_customers.where(category_id: product.category_id)
                                .where.not(id: product.id)
                                .limit(4)
                                .map { |p| p.as_json.merge(image_urls: p.image_urls) }
@@ -88,7 +88,7 @@ class Api::V1::ProductsController < ApplicationController
 
   # POST /api/v1/products/:id/reviews
   def create_review
-    product = Product.active.find_by(id: params[:id])
+    product = Product.visible_to_customers.find_by(id: params[:id])
     return render json: { error: 'Product not found' }, status: :not_found unless product
 
     review = product.reviews.new(review_params)

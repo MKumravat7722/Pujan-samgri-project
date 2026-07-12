@@ -13,7 +13,7 @@ class Api::V1::WishlistController < ApplicationController
 
   # POST /api/v1/wishlist
   def create
-    product = Product.active.find_by(id: params[:product_id])
+    product = Product.visible_to_customers.find_by(id: params[:product_id])
     return render json: { error: 'Product not found' }, status: :not_found unless product
 
     wishlist_item = current_user.wishlist_items.new(product_id: product.id)
