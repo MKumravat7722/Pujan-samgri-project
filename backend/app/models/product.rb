@@ -23,10 +23,20 @@ class Product < ApplicationRecord
   # Fetch image URLs
   def image_urls
     return [] unless images.attached?
-    images.map do |image|
-      image.service_url
-    rescue StandardError
-      Rails.application.routes.url_helpers.rails_blob_url(image, only_path: false)
+    images.map do |attachment|
+      blob = attachment.blob
+
+      # Prefer the service URL provided by the blob (works with Cloudinary/S3)
+      if blob.respond_to?(:service_url)
+        blob.service_url
+      else
+        # Fallback: try to generate full URL; if host is missing, fall back to a relative path
+        begin
+          Rails.application.routes.url_helpers.rails_blob_url(blob, only_path: false)
+        rescue ArgumentError
+          Rails.application.routes.url_helpers.rails_blob_path(blob, only_path: true)
+        end
+      end
     end.compact
   end
 
