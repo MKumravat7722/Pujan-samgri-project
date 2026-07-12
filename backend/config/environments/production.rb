@@ -55,7 +55,11 @@ Rails.application.configure do
   # config.action_mailer.raise_delivery_errors = false
 
   # Set host to be used by links generated in mailer templates.
-  config.action_mailer.default_url_options = { host: "example.com" }
+  # Configure host for URL/link helpers. Provide `BACKEND_HOST` env var (e.g. "pujan-samagri-backend.onrender.com").
+  backend_host = ENV.fetch("BACKEND_HOST") { ENV["RENDER_EXTERNAL_URL"] || "pujan-samagri-backend.onrender.com" }
+  config.action_mailer.default_url_options = { host: backend_host, protocol: 'https' }
+  Rails.application.routes.default_url_options[:host] = backend_host
+  Rails.application.routes.default_url_options[:protocol] = 'https'
 
   # Specify outgoing SMTP server. Remember to add smtp/* credentials via rails credentials:edit.
   # config.action_mailer.smtp_settings = {
