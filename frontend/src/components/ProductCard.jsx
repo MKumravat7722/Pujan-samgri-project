@@ -4,8 +4,10 @@ import { Heart, Star, ShoppingCart } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
 import { getBackendUrl } from '../utils/api';
+import { useLocale } from '../context/LocaleContext';
 
 export default function ProductCard({ product }) {
+  const { t } = useLocale();
   const { addToCart } = useCart();
   const { toggleWishlist, inWishlist } = useWishlist();
 
@@ -38,17 +40,17 @@ export default function ProductCard({ product }) {
       <div className="absolute top-3 left-3 z-10 flex flex-col gap-1.5">
         {discountPercent > 0 && (
           <span className="bg-red-500 text-white text-xxs font-bold px-2 py-0.5 rounded-full">
-            {discountPercent}% OFF
+            {discountPercent}% {t('productCard.off')}
           </span>
         )}
         {product.featured && (
           <span className="bg-amber-500 text-white text-xxs font-bold px-2 py-0.5 rounded-full">
-            Featured
+            {t('productCard.featured')}
           </span>
         )}
         {isOutOfStock && (
           <span className="bg-slate-400 text-white text-xxs font-bold px-2 py-0.5 rounded-full">
-            Out of Stock
+            {t('productCard.outOfStock')}
           </span>
         )}
       </div>
@@ -78,7 +80,7 @@ export default function ProductCard({ product }) {
       {/* Product Details */}
       <div className="p-4 flex flex-col flex-1">
         <span className="text-xxs font-medium text-amber-800 bg-amber-50 rounded-full px-2.5 py-0.5 w-fit mb-2">
-          {product.category_name || 'General'}
+          {product.category_name || t('productCard.general')}
         </span>
 
         <Link
@@ -122,7 +124,7 @@ export default function ProductCard({ product }) {
                 ? 'bg-slate-100 text-slate-400 cursor-not-allowed'
                 : 'bg-orange-600 hover:bg-orange-700 text-white hover:scale-105 shadow-xs'
             }`}
-            title={isOutOfStock ? 'Out of stock' : 'Add to cart'}
+            title={isOutOfStock ? t('productCard.outOfStock') : t('productCard.addToCart')}
           >
             <ShoppingCart className="w-4 h-4" />
           </button>

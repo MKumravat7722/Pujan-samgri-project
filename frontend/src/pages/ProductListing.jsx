@@ -4,8 +4,10 @@ import { SlidersHorizontal, ChevronRight, Search, X } from 'lucide-react';
 import api from '../utils/api';
 import ProductCard from '../components/ProductCard';
 import Loader from '../components/Loader';
+import { useLocale } from '../context/LocaleContext';
 
 export default function ProductListing() {
+  const { t } = useLocale();
   const [searchParams, setSearchParams] = useSearchParams();
   
   const [products, setProducts] = useState([]);
@@ -100,14 +102,14 @@ export default function ProductListing() {
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
         <div>
           <div className="flex items-center space-x-2 text-xs text-slate-400 mb-2">
-            <span>Home</span>
+            <span>{t('productListing.breadcrumbHome')}</span>
             <ChevronRight className="w-3 h-3" />
-            <span className="text-slate-600 font-medium">Shop Products</span>
+            <span className="text-slate-600 font-medium">{t('productListing.breadcrumbShop')}</span>
           </div>
           <h1 className="text-3xl font-extrabold text-slate-800 tracking-tight">
-            {searchQuery ? `Search Results for "${searchQuery}"` : 'Our Collection'}
+            {searchQuery ? t('productListing.searchResults').replace('{{query}}', searchQuery) : t('productListing.ourCollection')}
           </h1>
-          <p className="text-slate-500 text-sm mt-1">{totalCount} items found</p>
+          <p className="text-slate-500 text-sm mt-1">{totalCount} {t('productListing.itemsFound')}</p>
         </div>
 
         {/* Sort and mobile filter button */}
@@ -117,7 +119,7 @@ export default function ProductListing() {
             className="flex items-center space-x-2 border border-slate-200 bg-white px-4 py-2 rounded-xl text-sm font-medium text-slate-700 md:hidden cursor-pointer"
           >
             <SlidersHorizontal className="w-4 h-4" />
-            <span>Filters</span>
+            <span>{t('productListing.filters')}</span>
           </button>
 
           <select
@@ -125,10 +127,10 @@ export default function ProductListing() {
             onChange={(e) => handleFilterChange('sort', e.target.value)}
             className="bg-white border border-slate-200 rounded-xl px-4 py-2 text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-orange-500 cursor-pointer"
           >
-            <option value="newest">Sort by: Newest</option>
-            <option value="price_asc">Price: Low to High</option>
-            <option value="price_desc">Price: High to Low</option>
-            <option value="rating">Top Rated</option>
+            <option value="newest">{t('productListing.sortNewest')}</option>
+            <option value="price_asc">{t('productListing.sortPriceLowHigh')}</option>
+            <option value="price_desc">{t('productListing.sortPriceHighLow')}</option>
+            <option value="rating">{t('productListing.sortRating')}</option>
           </select>
         </div>
       </div>
@@ -140,19 +142,19 @@ export default function ProductListing() {
             <div className="flex justify-between items-center pb-4 border-b border-orange-50/60">
               <h3 className="font-bold text-slate-800 text-sm flex items-center gap-2">
                 <SlidersHorizontal className="w-4 h-4 text-orange-600" />
-                Filter Options
+                {t('productListing.filterOptions')}
               </h3>
               <button
                 onClick={clearAllFilters}
                 className="text-xxs font-bold text-orange-600 hover:text-orange-700 uppercase tracking-wider cursor-pointer"
               >
-                Clear All
+                {t('productListing.clearAll')}
               </button>
             </div>
 
             {/* Categories */}
             <div>
-              <h4 className="font-semibold text-slate-800 text-xs uppercase tracking-wider mb-3">Categories</h4>
+              <h4 className="font-semibold text-slate-800 text-xs uppercase tracking-wider mb-3">{t('productListing.categories')}</h4>
               <div className="space-y-1">
                 <button
                   onClick={() => handleFilterChange('category', '')}
@@ -160,7 +162,7 @@ export default function ProductListing() {
                     !selectedCategory ? 'bg-orange-50 text-orange-800' : 'text-slate-600 hover:bg-slate-50'
                   }`}
                 >
-                  All Categories
+                  {t('productListing.allCategories')}
                 </button>
                 {categories.map((cat) => (
                   <div key={cat.id} className="space-y-0.5 pl-1">
@@ -195,11 +197,11 @@ export default function ProductListing() {
 
             {/* Price Filter */}
             <div className="pt-4 border-t border-orange-50/60">
-              <h4 className="font-semibold text-slate-800 text-xs uppercase tracking-wider mb-3">Price (₹)</h4>
+              <h4 className="font-semibold text-slate-800 text-xs uppercase tracking-wider mb-3">{t('productListing.price')}</h4>
               <div className="flex items-center space-x-2">
                 <input
                   type="number"
-                  placeholder="Min"
+                  placeholder={t('productListing.min')}
                   className="w-full text-sm px-3 py-1.5 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-orange-500"
                   value={minPrice}
                   onChange={(e) => handleFilterChange('min_price', e.target.value)}
@@ -207,7 +209,7 @@ export default function ProductListing() {
                 <span className="text-slate-400">-</span>
                 <input
                   type="number"
-                  placeholder="Max"
+                  placeholder={t('productListing.max')}
                   className="w-full text-sm px-3 py-1.5 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-orange-500"
                   value={maxPrice}
                   onChange={(e) => handleFilterChange('max_price', e.target.value)}
@@ -217,7 +219,7 @@ export default function ProductListing() {
 
             {/* Quick Badges Filter */}
             <div className="pt-4 border-t border-orange-50/60 space-y-3">
-              <h4 className="font-semibold text-slate-800 text-xs uppercase tracking-wider mb-1">Quick Select</h4>
+              <h4 className="font-semibold text-slate-800 text-xs uppercase tracking-wider mb-1">{t('productListing.quickSelect')}</h4>
               <label className="flex items-center space-x-2 text-sm text-slate-600 cursor-pointer">
                 <input
                   type="checkbox"
@@ -225,7 +227,7 @@ export default function ProductListing() {
                   onChange={(e) => handleFilterChange('featured', e.target.checked ? 'true' : '')}
                   className="rounded border-slate-300 text-orange-600 focus:ring-orange-500"
                 />
-                <span>Featured Picks</span>
+                <span>{t('productListing.featuredPicks')}</span>
               </label>
               <label className="flex items-center space-x-2 text-sm text-slate-600 cursor-pointer">
                 <input
@@ -234,7 +236,7 @@ export default function ProductListing() {
                   onChange={(e) => handleFilterChange('best_selling', e.target.checked ? 'true' : '')}
                   className="rounded border-slate-300 text-orange-600 focus:ring-orange-500"
                 />
-                <span>Best Sellers</span>
+                <span>{t('productListing.bestSellers')}</span>
               </label>
               <label className="flex items-center space-x-2 text-sm text-slate-600 cursor-pointer">
                 <input
@@ -243,7 +245,7 @@ export default function ProductListing() {
                   onChange={(e) => handleFilterChange('new_arrival', e.target.checked ? 'true' : '')}
                   className="rounded border-slate-300 text-orange-600 focus:ring-orange-500"
                 />
-                <span>New Arrivals</span>
+                <span>{t('productListing.newArrivals')}</span>
               </label>
             </div>
           </div>
@@ -256,13 +258,13 @@ export default function ProductListing() {
           ) : products.length === 0 ? (
             <div className="bg-white rounded-2xl border border-slate-100 p-12 text-center">
               <Search className="w-12 h-12 mx-auto text-slate-300 mb-3" />
-              <h3 className="text-lg font-bold text-slate-800 mb-1">No products match your filters</h3>
-              <p className="text-slate-500 text-sm mb-6">Try relaxing your search terms or checking another category.</p>
+              <h3 className="text-lg font-bold text-slate-800 mb-1">{t('productListing.noProducts')}</h3>
+              <p className="text-slate-500 text-sm mb-6">{t('productListing.noProductsDesc')}</p>
               <button
                 onClick={clearAllFilters}
                 className="bg-orange-600 hover:bg-orange-700 text-white font-semibold px-6 py-2 rounded-lg text-sm cursor-pointer"
               >
-                Reset All Filters
+                {t('productListing.resetFilters')}
               </button>
             </div>
           ) : (
@@ -281,7 +283,7 @@ export default function ProductListing() {
           <div className="bg-white w-80 h-full p-6 overflow-y-auto flex flex-col justify-between">
             <div>
               <div className="flex justify-between items-center pb-4 border-b border-slate-100 mb-6">
-                <h3 className="font-bold text-slate-800 text-base">Filters</h3>
+                <h3 className="font-bold text-slate-800 text-base">{t('productListing.filters')}</h3>
                 <button onClick={() => setMobileFiltersOpen(false)} className="text-slate-400 hover:text-slate-600 cursor-pointer">
                   <X className="w-6 h-6" />
                 </button>
@@ -291,7 +293,7 @@ export default function ProductListing() {
               <div className="space-y-6">
                 {/* Categories */}
                 <div>
-                  <h4 className="font-semibold text-slate-800 text-xs uppercase tracking-wider mb-3">Categories</h4>
+                  <h4 className="font-semibold text-slate-800 text-xs uppercase tracking-wider mb-3">{t('productListing.categories')}</h4>
                   <div className="space-y-1">
                     <button
                       onClick={() => {
@@ -302,7 +304,7 @@ export default function ProductListing() {
                         !selectedCategory ? 'bg-orange-50 text-orange-800' : 'text-slate-600'
                       }`}
                     >
-                      All Categories
+                      {t('productListing.allCategories')}
                     </button>
                     {categories.map((cat) => (
                       <button
@@ -323,11 +325,11 @@ export default function ProductListing() {
 
                 {/* Price range */}
                 <div>
-                  <h4 className="font-semibold text-slate-800 text-xs uppercase tracking-wider mb-3">Price Range (₹)</h4>
+                  <h4 className="font-semibold text-slate-800 text-xs uppercase tracking-wider mb-3">{t('productListing.price')}</h4>
                   <div className="flex items-center space-x-2">
                     <input
                       type="number"
-                      placeholder="Min"
+                      placeholder={t('productListing.min')}
                       className="w-full text-sm px-3 py-1.5 border border-slate-200 rounded-lg focus:outline-none"
                       value={minPrice}
                       onChange={(e) => handleFilterChange('min_price', e.target.value)}
@@ -335,7 +337,7 @@ export default function ProductListing() {
                     <span className="text-slate-400">-</span>
                     <input
                       type="number"
-                      placeholder="Max"
+                      placeholder={t('productListing.max')}
                       className="w-full text-sm px-3 py-1.5 border border-slate-200 rounded-lg focus:outline-none"
                       value={maxPrice}
                       onChange={(e) => handleFilterChange('max_price', e.target.value)}
@@ -349,7 +351,7 @@ export default function ProductListing() {
               onClick={() => setMobileFiltersOpen(false)}
               className="w-full bg-orange-600 hover:bg-orange-700 text-white font-semibold py-3 rounded-xl text-sm"
             >
-              Apply Filters
+              {t('productListing.applyFilters')}
             </button>
           </div>
         </div>

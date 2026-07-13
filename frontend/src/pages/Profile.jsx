@@ -3,8 +3,10 @@ import { User, Mail, Phone, Lock, MapPin, Plus, Trash2, Edit2, CheckCircle2 } fr
 import { useAuth } from '../context/AuthContext';
 import api from '../utils/api';
 import Loader from '../components/Loader';
+import { useLocale } from '../context/LocaleContext';
 
 export default function Profile() {
+  const { t } = useLocale();
   const { user, updateProfile } = useAuth();
   
   // Profile update form state
@@ -114,7 +116,7 @@ export default function Profile() {
   };
 
   const handleDeleteAddr = async (addrId) => {
-    if (!window.confirm('Are you sure you want to delete this address?')) return;
+    if (!window.confirm(t('profile.deleteAddressConfirm'))) return;
     try {
       await api.delete(`/addresses/${addrId}`);
       await fetchAddresses();
@@ -138,7 +140,7 @@ export default function Profile() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-left">
       <h1 className="text-3xl font-extrabold text-slate-800 mb-8 flex items-center gap-2">
         <User className="w-7 h-7 text-orange-600" />
-        My Profile Settings
+        {t('profile.settings')}
       </h1>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -146,14 +148,14 @@ export default function Profile() {
         {/* Left Side: Personal Info Form */}
         <div className="lg:col-span-1 bg-white border border-orange-50/50 rounded-2xl p-6 h-fit space-y-6">
           <h3 className="font-bold text-slate-800 text-base pb-3 border-b border-orange-50/65">
-            Personal Information
+            {t('profile.personalInformation')}
           </h3>
 
           <form onSubmit={handleUpdateProfile} className="space-y-4 text-xs">
             {profileSuccess && (
               <div className="bg-green-50 text-green-700 p-3 rounded-lg border border-green-100 flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 shrink-0" />
-                <span>Profile updated successfully!</span>
+                <span>{t('profile.profileUpdated')}</span>
               </div>
             )}
             {profileError && (
@@ -163,7 +165,7 @@ export default function Profile() {
             )}
 
             <div>
-              <label className="block text-slate-500 mb-1 font-semibold">Full Name</label>
+              <label className="block text-slate-500 mb-1 font-semibold">{t('profile.fullName')}</label>
               <div className="relative">
                 <input
                   type="text"
@@ -177,7 +179,7 @@ export default function Profile() {
             </div>
 
             <div>
-              <label className="block text-slate-500 mb-1 font-semibold">Email Address</label>
+              <label className="block text-slate-500 mb-1 font-semibold">{t('profile.email')}</label>
               <div className="relative">
                 <input
                   type="email"
@@ -191,7 +193,7 @@ export default function Profile() {
             </div>
 
             <div>
-              <label className="block text-slate-500 mb-1 font-semibold">Phone Number</label>
+              <label className="block text-slate-500 mb-1 font-semibold">{t('profile.phoneNumber')}</label>
               <div className="relative">
                 <input
                   type="tel"
@@ -205,10 +207,10 @@ export default function Profile() {
             </div>
 
             <div className="border-t border-slate-50 pt-4 space-y-4">
-              <p className="text-slate-400 font-bold uppercase tracking-wider text-[10px]">Change Password (Optional)</p>
+              <p className="text-slate-400 font-bold uppercase tracking-wider text-[10px]">{t('profile.changePasswordHint')}</p>
               
               <div>
-                <label className="block text-slate-500 mb-1 font-semibold">New Password</label>
+                <label className="block text-slate-500 mb-1 font-semibold">{t('profile.newPassword')}</label>
                 <div className="relative">
                   <input
                     type="password"
@@ -223,7 +225,7 @@ export default function Profile() {
 
               {password && (
                 <div>
-                  <label className="block text-slate-500 mb-1 font-semibold">Confirm Password</label>
+                  <label className="block text-slate-500 mb-1 font-semibold">{t('profile.confirmPassword')}</label>
                   <div className="relative">
                     <input
                       type="password"
@@ -244,7 +246,7 @@ export default function Profile() {
               disabled={updatingProfile}
               className="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-2 rounded-lg transition-colors cursor-pointer"
             >
-              {updatingProfile ? 'Saving...' : 'Update Settings'}
+              {updatingProfile ? t('common.processing') : t('profile.saveChanges')}
             </button>
           </form>
         </div>
@@ -255,7 +257,7 @@ export default function Profile() {
             <div className="flex justify-between items-center mb-6 pb-3 border-b border-orange-50/65">
               <h3 className="font-bold text-slate-800 text-base flex items-center gap-2">
                 <MapPin className="w-5 h-5 text-orange-600" />
-                Manage Addresses
+                {t('profile.addressBook')}
               </h3>
               <button
                 onClick={() => {
@@ -264,7 +266,7 @@ export default function Profile() {
                 }}
                 className="text-xs font-bold text-orange-600 hover:text-orange-700 flex items-center gap-1 cursor-pointer"
               >
-                <Plus className="w-4 h-4" /> Add Address
+                <Plus className="w-4 h-4" /> {t('profile.addNewAddress')}
               </button>
             </div>
 
@@ -272,13 +274,13 @@ export default function Profile() {
             {showAddrForm && (
               <form onSubmit={handleSaveAddress} className="bg-slate-50 border border-slate-100 rounded-xl p-4 mb-6 space-y-4 text-xs">
                 <h4 className="font-bold text-slate-700 text-sm">
-                  {editingAddrId ? 'Edit Address Record' : 'Add New Address Record'}
+                  {editingAddrId ? t('profile.editAddress') : t('profile.addNewAddress')}
                 </h4>
                 {addrError && <p className="text-red-600 font-medium">{addrError}</p>}
                 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="sm:col-span-2">
-                    <label className="block font-semibold mb-1 text-slate-600">Street Address</label>
+                    <label className="block font-semibold mb-1 text-slate-600">{t('checkout.streetAddress')}</label>
                     <input
                       type="text"
                       required
@@ -289,7 +291,7 @@ export default function Profile() {
                     />
                   </div>
                   <div>
-                    <label className="block font-semibold mb-1 text-slate-600">City</label>
+                    <label className="block font-semibold mb-1 text-slate-600">{t('checkout.city')}</label>
                     <input
                       type="text"
                       required
@@ -300,29 +302,29 @@ export default function Profile() {
                     />
                   </div>
                   <div>
-                    <label className="block font-semibold mb-1 text-slate-600">State</label>
+                    <label className="block font-semibold mb-1 text-slate-600">{t('checkout.state')}</label>
                     <input
                       type="text"
                       required
-                      placeholder="e.g. Delhi"
+                      placeholder={t('checkout.statePlaceholder')}
                       className="w-full p-2 border border-slate-200 rounded-lg text-xs"
                       value={state}
                       onChange={(e) => setState(e.target.value)}
                     />
                   </div>
                   <div>
-                    <label className="block font-semibold mb-1 text-slate-600">ZIP / Pin Code</label>
+                    <label className="block font-semibold mb-1 text-slate-600">{t('checkout.postalCode')}</label>
                     <input
                       type="text"
                       required
-                      placeholder="6 digits"
+                      placeholder={t('checkout.postalCodePlaceholder')}
                       className="w-full p-2 border border-slate-200 rounded-lg text-xs"
                       value={zip}
                       onChange={(e) => setZip(e.target.value)}
                     />
                   </div>
                   <div>
-                    <label className="block font-semibold mb-1 text-slate-600">Country</label>
+                    <label className="block font-semibold mb-1 text-slate-600">{t('checkout.country')}</label>
                     <input
                       type="text"
                       required
@@ -342,7 +344,7 @@ export default function Profile() {
                     className="rounded text-orange-600"
                   />
                   <label htmlFor="isDefaultAddr" className="text-slate-600 font-semibold cursor-pointer">
-                    Set as default address
+                    {t('checkout.setDefaultAddress')}
                   </label>
                 </div>
 
@@ -352,13 +354,13 @@ export default function Profile() {
                     onClick={resetAddressForm}
                     className="px-3 py-1.5 border border-slate-200 rounded-lg font-bold text-slate-500 cursor-pointer"
                   >
-                    Cancel
+                    {t('checkout.cancel')}
                   </button>
                   <button
                     type="submit"
                     className="px-3 py-1.5 bg-orange-600 text-white rounded-lg font-bold hover:bg-orange-700 cursor-pointer"
                   >
-                    Save Address
+                    {t('profile.saveAddress')}
                   </button>
                 </div>
               </form>
@@ -369,7 +371,7 @@ export default function Profile() {
               <Loader />
             ) : addresses.length === 0 ? (
               <p className="text-sm text-slate-500 bg-slate-50 p-4 rounded-xl text-center border border-dashed border-slate-200">
-                No addresses saved yet.
+                {t('profile.noAddressFound')}
               </p>
             ) : (
               <div className="space-y-4">
@@ -384,7 +386,7 @@ export default function Profile() {
                       <p>{addr.country}</p>
                       {addr.is_default && (
                         <span className="inline-block bg-orange-100 text-orange-800 text-[10px] font-bold px-1.5 py-0.5 rounded mt-1.5">
-                          Default Shipping
+                          {t('checkout.default')}
                         </span>
                       )}
                     </div>
@@ -393,14 +395,14 @@ export default function Profile() {
                       <button
                         onClick={() => handleEditAddrClick(addr)}
                         className="p-1.5 text-slate-400 hover:text-orange-600 bg-white border border-slate-100 rounded-lg transition-colors cursor-pointer"
-                        title="Edit Address"
+                        title={t('profile.editAddress')}
                       >
                         <Edit2 className="w-3.5 h-3.5" />
                       </button>
                       <button
                         onClick={() => handleDeleteAddr(addr.id)}
                         className="p-1.5 text-slate-400 hover:text-red-500 bg-white border border-slate-100 rounded-lg transition-colors cursor-pointer"
-                        title="Delete Address"
+                        title={t('profile.deleteAddressConfirm')}
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>

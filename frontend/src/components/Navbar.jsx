@@ -41,7 +41,7 @@ export default function Navbar() {
               Kumrawat Store
             </span>
             <span className="text-xs bg-orange-100 text-orange-800 font-medium px-2 py-0.5 rounded-full hidden sm:inline">
-              Pooja & Groceries
+              {t('navbar.poojaGroceries')}
             </span>
           </Link>
 
@@ -238,7 +238,7 @@ export default function Navbar() {
                   onClick={() => setMobileMenuOpen(false)}
                   className="block text-orange-600 font-medium py-1.5 text-sm"
                 >
-                  Admin Panel
+                  {t('navbar.adminPanel')}
                 </Link>
               )}
               <Link
@@ -246,14 +246,14 @@ export default function Navbar() {
                 onClick={() => setMobileMenuOpen(false)}
                 className="block text-slate-600 hover:text-orange-600 font-medium py-1.5 text-sm"
               >
-                My Profile
+                {t('navbar.myProfile')}
               </Link>
               <Link
                 to="/orders"
                 onClick={() => setMobileMenuOpen(false)}
                 className="block text-slate-600 hover:text-orange-600 font-medium py-1.5 text-sm"
               >
-                Order History
+                {t('navbar.orderHistory')}
               </Link>
               <button
                 onClick={() => {

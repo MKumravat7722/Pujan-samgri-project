@@ -7,8 +7,10 @@ import { useWishlist } from '../context/WishlistContext';
 import ProductReviewSection from '../components/ProductReviewSection';
 import ProductCard from '../components/ProductCard';
 import Loader from '../components/Loader';
+import { useLocale } from '../context/LocaleContext';
 
 export default function ProductDetails() {
+  const { t } = useLocale();
   const { id } = useParams();
   const { addToCart } = useCart();
   const { toggleWishlist, inWishlist } = useWishlist();
@@ -47,10 +49,10 @@ export default function ProductDetails() {
   if (!product) {
     return (
       <div className="max-w-7xl mx-auto px-4 py-16 text-center">
-        <h2 className="text-2xl font-bold text-slate-800">Product not found</h2>
-        <p className="text-slate-500 mt-2 mb-6">The product you are looking for might have been removed.</p>
+        <h2 className="text-2xl font-bold text-slate-800">{t('productDetails.notFound')}</h2>
+        <p className="text-slate-500 mt-2 mb-6">{t('productDetails.notFoundDesc')}</p>
         <Link to="/products" className="bg-orange-600 text-white px-6 py-2.5 rounded-full text-sm font-semibold">
-          Back to Shop
+          {t('productDetails.backToShop')}
         </Link>
       </div>
     );
@@ -91,9 +93,9 @@ export default function ProductDetails() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-left">
       {/* Breadcrumbs */}
       <div className="flex items-center space-x-2 text-xs text-slate-400 mb-6">
-        <Link to="/" className="hover:text-slate-600">Home</Link>
+        <Link to="/" className="hover:text-slate-600">{t('productDetails.breadcrumbHome')}</Link>
         <ChevronRight className="w-3 h-3" />
-        <Link to="/products" className="hover:text-slate-600">Products</Link>
+        <Link to="/products" className="hover:text-slate-600">{t('productDetails.breadcrumbProducts')}</Link>
         <ChevronRight className="w-3 h-3" />
         {category && (
           <>
@@ -159,7 +161,7 @@ export default function ProductDetails() {
                 <span className="ml-1.5 text-xs font-bold text-slate-700">{parseFloat(product.average_rating).toFixed(1)}</span>
               </div>
               <span className="text-slate-300">|</span>
-              <span className="text-xs text-slate-500 font-medium">{product.reviews_count} Customer reviews</span>
+              <span className="text-xs text-slate-500 font-medium">{product.reviews_count} {t('productDetails.customerReviews')}</span>
             </div>
 
             {/* Price list */}
@@ -169,7 +171,7 @@ export default function ProductDetails() {
                 <>
                   <span className="text-slate-400 line-through text-lg">₹{parseFloat(product.compare_at_price).toFixed(2)}</span>
                   <span className="text-red-600 font-bold text-sm bg-red-50 px-2.5 py-0.5 rounded-md">
-                    {Math.round(((product.compare_at_price - product.price) / product.compare_at_price) * 100)}% OFF
+                    {Math.round(((product.compare_at_price - product.price) / product.compare_at_price) * 100)}% {t('productDetails.off')}
                   </span>
                 </>
               )}
@@ -177,23 +179,23 @@ export default function ProductDetails() {
 
             {/* Stock status indicator */}
             <div className="flex items-center space-x-2 text-xs font-semibold">
-              <span className="text-slate-500">Availability:</span>
+              <span className="text-slate-500">{t('productDetails.availability')}:</span>
               {isOutOfStock ? (
-                <span className="text-red-600 bg-red-50 px-2.5 py-0.5 rounded-full">Out of Stock</span>
+                <span className="text-red-600 bg-red-50 px-2.5 py-0.5 rounded-full">{t('productDetails.outOfStock')}</span>
               ) : isLowStock ? (
                 <span className="text-amber-600 bg-amber-50 px-2.5 py-0.5 rounded-full animate-pulse">
-                  Only {product.inventory_quantity} left in stock!
+                  {t('productDetails.onlyLeft').replace('{{qty}}', product.inventory_quantity)}
                 </span>
               ) : (
                 <span className="text-green-600 bg-green-50 px-2.5 py-0.5 rounded-full flex items-center gap-1">
-                  <PackageCheck className="w-3.5 h-3.5" /> In Stock
+                  <PackageCheck className="w-3.5 h-3.5" /> {t('productDetails.inStock')}
                 </span>
               )}
             </div>
 
             {/* Product description */}
             <p className="text-slate-600 text-sm leading-relaxed border-t border-slate-100 pt-4">
-              {product.description || 'No description available for this item.'}
+              {product.description || t('productDetails.noDescription')}
             </p>
           </div>
 
@@ -201,7 +203,7 @@ export default function ProductDetails() {
           <div className="space-y-4 mt-8 border-t border-slate-100 pt-6">
             {!isOutOfStock && (
               <div className="flex items-center space-x-4">
-                <span className="text-xs font-semibold text-slate-500">Quantity:</span>
+                <span className="text-xs font-semibold text-slate-500">{t('productDetails.quantity')}:</span>
                 <div className="flex items-center border border-slate-200 rounded-lg bg-slate-50">
                   <button
                     onClick={() => handleQtyChange('dec')}
@@ -231,7 +233,7 @@ export default function ProductDetails() {
                 }`}
               >
                 <ShoppingCart className="w-4 h-4" />
-                <span>{isOutOfStock ? 'Sold Out' : 'Add to Shopping Cart'}</span>
+                <span>{isOutOfStock ? t('productDetails.soldOut') : t('productDetails.addToCart')}</span>
               </button>
 
               <button
@@ -239,7 +241,7 @@ export default function ProductDetails() {
                 className={`px-4 py-3.5 border rounded-full hover:bg-orange-50 transition-colors flex items-center justify-center cursor-pointer ${
                   isWishlisted ? 'border-red-200 text-red-500 bg-red-50/50' : 'border-slate-200 text-slate-500'
                 }`}
-                title={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
+                title={isWishlisted ? t('productDetails.removeFromWishlist') : t('productDetails.addToWishlist')}
               >
                 <Heart className={`w-5 h-5 ${isWishlisted ? 'fill-red-500' : ''}`} />
               </button>
@@ -248,7 +250,7 @@ export default function ProductDetails() {
             {/* Quality seal badge */}
             <div className="flex items-center space-x-2 bg-slate-50 border border-slate-100 rounded-xl p-3.5 text-xs text-slate-500 mt-4">
               <ShieldCheck className="w-5 h-5 text-orange-600 shrink-0" />
-              <span>We guarantee 100% organic extraction and sanitised, secure packaging for all materials.</span>
+              <span>{t('productDetails.guaranteeNotice')}</span>
             </div>
           </div>
         </div>
@@ -264,7 +266,7 @@ export default function ProductDetails() {
       {/* Related Products Grid */}
       {relatedProducts.length > 0 && (
         <div className="mt-16 space-y-8">
-          <h2 className="text-2xl font-bold text-slate-800 text-left">Related Products</h2>
+          <h2 className="text-2xl font-bold text-slate-800 text-left">{t('productDetails.relatedProducts')}</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {relatedProducts.map((p) => (
               <ProductCard key={p.id} product={p} />

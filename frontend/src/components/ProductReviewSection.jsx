@@ -2,8 +2,10 @@ import React, { useState } from 'react';
 import { Star, MessageSquare } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import api from '../utils/api';
+import { useLocale } from '../context/LocaleContext';
 
 export default function ProductReviewSection({ productId, initialReviews = [], onReviewAdded }) {
+  const { t } = useLocale();
   const { isAuthenticated, user } = useAuth();
   const [reviews, setReviews] = useState(initialReviews);
   const [rating, setRating] = useState(5);
@@ -44,13 +46,13 @@ export default function ProductReviewSection({ productId, initialReviews = [], o
     <div className="bg-white rounded-2xl border border-orange-50/60 p-6 md:p-8 mt-8">
       <h2 className="text-xl font-bold text-slate-800 mb-6 flex items-center gap-2">
         <MessageSquare className="w-5 h-5 text-orange-600" />
-        Customer Reviews ({reviews.length})
+        {t('productReview.title')} ({reviews.length})
       </h2>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Left Col: Review Submission Form */}
         <div className="lg:col-span-1 border-r border-orange-50/60 lg:pr-8">
-          <h3 className="font-semibold text-slate-800 text-base mb-4">Write a Review</h3>
+          <h3 className="font-semibold text-slate-800 text-base mb-4">{t('productReview.writeReview')}</h3>
 
           {isAuthenticated ? (
             <form onSubmit={handleSubmit} className="space-y-4">
@@ -61,13 +63,13 @@ export default function ProductReviewSection({ productId, initialReviews = [], o
               )}
               {success && (
                 <div className="bg-green-50 text-green-700 text-xs p-3 rounded-lg border border-green-100">
-                  Review submitted successfully! Thank you.
+                  {t('productReview.successMessage')}
                 </div>
               )}
 
               {/* Star Rating Select */}
               <div>
-                <label className="block text-xs font-medium text-slate-500 mb-1">Your Rating</label>
+                <label className="block text-xs font-medium text-slate-500 mb-1">{t('productReview.yourRating')}</label>
                 <div className="flex items-center space-x-1">
                   {[1, 2, 3, 4, 5].map((star) => (
                     <button
@@ -92,11 +94,11 @@ export default function ProductReviewSection({ productId, initialReviews = [], o
 
               {/* Title input */}
               <div>
-                <label className="block text-xs font-medium text-slate-500 mb-1">Review Title</label>
+                <label className="block text-xs font-medium text-slate-500 mb-1">{t('productReview.reviewTitle')}</label>
                 <input
                   type="text"
                   required
-                  placeholder="e.g. Pure and aromatic!"
+                  placeholder={t('productReview.reviewTitlePlaceholder')}
                   className="w-full text-sm px-3 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-orange-500 focus:outline-none focus:border-transparent"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
@@ -105,11 +107,11 @@ export default function ProductReviewSection({ productId, initialReviews = [], o
 
               {/* Comments input */}
               <div>
-                <label className="block text-xs font-medium text-slate-500 mb-1">Detailed Comment</label>
+                <label className="block text-xs font-medium text-slate-500 mb-1">{t('productReview.detailedComment')}</label>
                 <textarea
                   rows={4}
                   required
-                  placeholder="Describe your experience with this product..."
+                  placeholder={t('productReview.commentPlaceholder')}
                   className="w-full text-sm px-3 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-orange-500 focus:outline-none focus:border-transparent"
                   value={comment}
                   onChange={(e) => setComment(e.target.value)}
@@ -121,17 +123,17 @@ export default function ProductReviewSection({ productId, initialReviews = [], o
                 disabled={submitting}
                 className="w-full bg-orange-600 hover:bg-orange-700 text-white font-medium py-2 rounded-lg text-sm transition-all disabled:opacity-50 cursor-pointer"
               >
-                {submitting ? 'Submitting...' : 'Submit Review'}
+                {submitting ? t('productReview.submitting') : t('productReview.submitReview')}
               </button>
             </form>
           ) : (
             <div className="bg-orange-50/50 rounded-xl p-4 text-center border border-orange-100/50">
-              <p className="text-sm text-slate-600 mb-3">Please sign in to write a review for this product.</p>
+              <p className="text-sm text-slate-600 mb-3">{t('productReview.signInToReview')}</p>
               <a
                 href="/login"
                 className="inline-block bg-orange-600 hover:bg-orange-700 text-white font-medium px-4 py-1.5 rounded-lg text-xs transition-colors"
               >
-                Sign In
+                {t('productReview.signIn')}
               </a>
             </div>
           )}
@@ -142,7 +144,7 @@ export default function ProductReviewSection({ productId, initialReviews = [], o
           {reviews.length === 0 ? (
             <div className="text-center py-12 text-slate-400">
               <MessageSquare className="w-12 h-12 mx-auto mb-3 opacity-30" />
-              <p className="text-sm">No reviews yet for this product. Be the first to share your thoughts!</p>
+              <p className="text-sm">{t('productReview.noReviews')}</p>
             </div>
           ) : (
             <div className="divide-y divide-orange-50/60 max-h-[450px] overflow-y-auto pr-2">
@@ -162,7 +164,7 @@ export default function ProductReviewSection({ productId, initialReviews = [], o
                     </div>
                   </div>
                   <div className="flex items-center space-x-2 text-xxs text-slate-400 mb-2">
-                    <span className="font-medium">{rev.user_name || 'Customer'}</span>
+                    <span className="font-medium">{rev.user_name || t('productReview.customer')}</span>
                     <span>•</span>
                     <span>{new Date(rev.created_at).toLocaleDateString()}</span>
                   </div>
