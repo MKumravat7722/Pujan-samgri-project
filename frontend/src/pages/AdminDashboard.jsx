@@ -346,10 +346,10 @@ export default function AdminDashboard() {
       )}
 
       {/* Tabs navigation */}
-      <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mb-8">
+      <div className="flex overflow-x-auto pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-5 gap-2.5 mb-8 scrollbar-none shrink-0">
         <button
           onClick={() => handleTabChange('dashboard')}
-          className={`flex items-center justify-center gap-2 py-3 px-4 rounded-2xl text-xs font-bold transition-all cursor-pointer ${
+          className={`flex items-center justify-center gap-2 py-3 px-4 rounded-2xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
             activeTab === 'dashboard' ? 'bg-orange-600 text-white shadow-md' : 'bg-white border border-orange-50/50 text-slate-600 hover:bg-slate-50'
           }`}
         >
@@ -357,7 +357,7 @@ export default function AdminDashboard() {
         </button>
         <button
           onClick={() => handleTabChange('products')}
-          className={`flex items-center justify-center gap-2 py-3 px-4 rounded-2xl text-xs font-bold transition-all cursor-pointer ${
+          className={`flex items-center justify-center gap-2 py-3 px-4 rounded-2xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
             activeTab === 'products' ? 'bg-orange-600 text-white shadow-md' : 'bg-white border border-orange-50/50 text-slate-600 hover:bg-slate-50'
           }`}
         >
@@ -365,7 +365,7 @@ export default function AdminDashboard() {
         </button>
         <button
           onClick={() => handleTabChange('orders')}
-          className={`flex items-center justify-center gap-2 py-3 px-4 rounded-2xl text-xs font-bold transition-all cursor-pointer ${
+          className={`flex items-center justify-center gap-2 py-3 px-4 rounded-2xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
             activeTab === 'orders' ? 'bg-orange-600 text-white shadow-md' : 'bg-white border border-orange-50/50 text-slate-600 hover:bg-slate-50'
           }`}
         >
@@ -373,7 +373,7 @@ export default function AdminDashboard() {
         </button>
         <button
           onClick={() => handleTabChange('coupons')}
-          className={`flex items-center justify-center gap-2 py-3 px-4 rounded-2xl text-xs font-bold transition-all cursor-pointer ${
+          className={`flex items-center justify-center gap-2 py-3 px-4 rounded-2xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
             activeTab === 'coupons' ? 'bg-orange-600 text-white shadow-md' : 'bg-white border border-orange-50/50 text-slate-600 hover:bg-slate-50'
           }`}
         >
@@ -381,7 +381,7 @@ export default function AdminDashboard() {
         </button>
         <button
           onClick={() => handleTabChange('users')}
-          className={`flex items-center justify-center gap-2 py-3 px-4 rounded-2xl text-xs font-bold transition-all cursor-pointer ${
+          className={`flex items-center justify-center gap-2 py-3 px-4 rounded-2xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
             activeTab === 'users' ? 'bg-orange-600 text-white shadow-md' : 'bg-white border border-orange-50/50 text-slate-600 hover:bg-slate-50'
           }`}
         >
@@ -816,7 +816,62 @@ export default function AdminDashboard() {
           {activeTab === 'orders' && (
             <div className="space-y-6">
               {/* Orders Table */}
-              <div className="bg-white border border-orange-50/50 rounded-3xl overflow-hidden shadow-xs">
+              {/* Orders Mobile Cards */}
+              <div className="md:hidden space-y-4">
+                {orders.map((o) => (
+                  <div key={o.id} className="bg-white border border-orange-50/50 rounded-2xl p-4 shadow-xs">
+                    <div className="flex items-center justify-between mb-3">
+                      <div>
+                        <span className="font-bold text-slate-800 text-sm">#{o.order_number}</span>
+                        <p className="text-[10px] text-slate-400 mt-0.5">{o.customer_name} • {o.item_count} items</p>
+                      </div>
+                      <span className="font-bold text-orange-600 text-sm">₹{parseFloat(o.total_amount).toFixed(2)}</span>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-3 mb-4">
+                      <div>
+                        <label className="block text-[10px] text-slate-400 uppercase tracking-wider mb-1">Shipment</label>
+                        <select
+                          value={o.status}
+                          onChange={(e) => handleUpdateOrderStatus(o.id, e.target.value)}
+                          className="w-full p-1.5 border border-slate-200 rounded-lg bg-white text-xs cursor-pointer font-medium"
+                        >
+                          <option value="pending">Pending</option>
+                          <option value="processing">Processing</option>
+                          <option value="shipped">Shipped</option>
+                          <option value="delivered">Delivered</option>
+                          <option value="cancelled">Cancelled</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label className="block text-[10px] text-slate-400 uppercase tracking-wider mb-1">Payment</label>
+                        <select
+                          value={o.payment_status}
+                          onChange={(e) => handleUpdatePaymentStatus(o.id, e.target.value)}
+                          className="w-full p-1.5 border border-slate-200 rounded-lg bg-white text-xs cursor-pointer font-medium"
+                        >
+                          <option value="pending">Pending</option>
+                          <option value="paid">Paid</option>
+                          <option value="failed">Failed</option>
+                          <option value="refunded">Refunded</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div className="flex justify-end pt-2 border-t border-slate-50">
+                      <button
+                        onClick={() => handleViewOrder(o.id)}
+                        className="w-full px-4 py-2 bg-orange-50 hover:bg-orange-100 text-orange-700 font-bold text-xs rounded-xl cursor-pointer text-center"
+                      >
+                        Inspect Order Details
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Orders Table - Desktop */}
+              <div className="hidden md:block bg-white border border-orange-50/50 rounded-3xl overflow-hidden shadow-xs">
                 <table className="w-full border-collapse text-left text-xs">
                   <thead>
                     <tr className="bg-orange-50/20 text-slate-500 font-semibold border-b border-orange-50/60">
@@ -1023,7 +1078,62 @@ export default function AdminDashboard() {
                 </form>
               )}
 
-              <div className="bg-white border border-orange-50/50 rounded-3xl overflow-hidden shadow-xs">
+              {/* Coupons Mobile Cards */}
+              <div className="md:hidden space-y-4">
+                {coupons.map((c) => (
+                  <div key={c.id} className="bg-white border border-orange-50/50 rounded-2xl p-4 shadow-xs">
+                    <div className="flex items-center justify-between mb-3">
+                      <span className="font-bold text-slate-800 text-sm font-mono bg-orange-50 text-orange-700 px-2.5 py-1 rounded-lg">
+                        {c.code}
+                      </span>
+                      <span className={`inline-block text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                        c.active ? 'bg-green-50 text-green-700' : 'bg-red-50 text-red-500'
+                      }`}>
+                        {c.active ? 'Active' : 'Disabled'}
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-3 gap-2 mt-3 text-center">
+                      <div className="bg-slate-50 rounded-xl py-2">
+                        <p className="text-[10px] text-slate-400 uppercase tracking-wider">Type</p>
+                        <p className="text-xs font-semibold text-slate-700 mt-1 capitalize">{c.discount_type}</p>
+                      </div>
+                      <div className="bg-slate-50 rounded-xl py-2">
+                        <p className="text-[10px] text-slate-400 uppercase tracking-wider">Value</p>
+                        <p className="text-xs font-semibold text-orange-600 mt-1">
+                          {c.discount_type === 'percentage' ? `${c.discount_value}%` : `₹${c.discount_value}`}
+                        </p>
+                      </div>
+                      <div className="bg-slate-50 rounded-xl py-2">
+                        <p className="text-[10px] text-slate-400 uppercase tracking-wider">Usage</p>
+                        <p className="text-xs font-semibold text-slate-700 mt-1">
+                          {c.usage_count} / {c.usage_limit || '∞'}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex justify-end gap-2 mt-4 pt-2 border-t border-slate-50">
+                      <button
+                        onClick={() => handleEditCouponClick(c)}
+                        className="px-3 py-2 text-xs font-bold text-orange-700 bg-orange-50 rounded-xl cursor-pointer flex items-center gap-1"
+                      >
+                        <Edit className="w-3.5 h-3.5" />
+                        Edit
+                      </button>
+                      <button
+                        onClick={() => handleDeleteCoupon(c.id)}
+                        className="px-3 py-2 text-xs font-bold text-red-600 bg-red-50 rounded-xl cursor-pointer flex items-center gap-1"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                        Delete
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Coupons Table - Desktop */}
+              <div className="hidden md:block bg-white border border-orange-50/50 rounded-3xl overflow-hidden shadow-xs">
                 <table className="w-full border-collapse text-left text-xs">
                   <thead>
                     <tr className="bg-orange-50/20 text-slate-500 font-semibold border-b border-orange-50/60">
@@ -1077,35 +1187,65 @@ export default function AdminDashboard() {
 
           {/* TAB 5: USERS CUSTOMER LIST */}
           {activeTab === 'users' && (
-            <div className="bg-white border border-orange-50/50 rounded-3xl overflow-hidden shadow-xs">
-              <table className="w-full border-collapse text-left text-xs">
-                <thead>
-                  <tr className="bg-orange-50/20 text-slate-500 font-semibold border-b border-orange-50/60">
-                    <th className="p-4">Customer Name</th>
-                    <th className="p-4">Email</th>
-                    <th className="p-4">Phone</th>
-                    <th className="p-4">Role</th>
-                    <th className="p-4 text-center">Orders Placed</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100 text-slate-700">
-                  {users.map((u) => (
-                    <tr key={u.id} className="hover:bg-slate-50/30">
-                      <td className="p-4 font-bold text-slate-800">{u.name}</td>
-                      <td className="p-4">{u.email}</td>
-                      <td className="p-4 font-mono">{u.phone_number || '-'}</td>
-                      <td className="p-4 capitalize">
-                        <span className={`inline-block text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                          u.role === 'admin' ? 'bg-purple-50 text-purple-700' : 'bg-slate-100 text-slate-700'
-                        }`}>
-                          {u.role}
-                        </span>
-                      </td>
-                      <td className="p-4 text-center font-bold text-orange-600">{u.order_count} Orders</td>
+            <div className="space-y-6">
+              {/* Customers Mobile Cards */}
+              <div className="md:hidden space-y-4">
+                {users.map((u) => (
+                  <div key={u.id} className="bg-white border border-orange-50/50 rounded-2xl p-4 shadow-xs text-xs">
+                    <div className="flex items-start justify-between gap-3 mb-2">
+                      <div>
+                        <p className="font-bold text-slate-800 text-sm">{u.name}</p>
+                        <p className="text-[10px] text-slate-400 mt-0.5">{u.email}</p>
+                        {u.phone_number && <p className="text-[10px] text-slate-400 font-mono mt-0.5">{u.phone_number}</p>}
+                      </div>
+                      <span className={`inline-block text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${
+                        u.role === 'admin' ? 'bg-purple-50 text-purple-700' : 'bg-slate-100 text-slate-700'
+                      }`}>
+                        {u.role}
+                      </span>
+                    </div>
+
+                    <div className="mt-3 pt-2.5 border-t border-slate-50 flex justify-between items-center">
+                      <span className="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">Orders Placed</span>
+                      <span className="font-bold text-orange-600 text-xs bg-orange-50 px-2.5 py-1 rounded-lg">
+                        {u.order_count} Orders
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Customers Table - Desktop */}
+              <div className="hidden md:block bg-white border border-orange-50/50 rounded-3xl overflow-hidden shadow-xs">
+                <table className="w-full border-collapse text-left text-xs">
+                  <thead>
+                    <tr className="bg-orange-50/20 text-slate-500 font-semibold border-b border-orange-50/60">
+                      <th className="p-4">Customer Name</th>
+                      <th className="p-4">Email</th>
+                      <th className="p-4">Phone</th>
+                      <th className="p-4">Role</th>
+                      <th className="p-4 text-center">Orders Placed</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100 text-slate-700">
+                    {users.map((u) => (
+                      <tr key={u.id} className="hover:bg-slate-50/30">
+                        <td className="p-4 font-bold text-slate-800">{u.name}</td>
+                        <td className="p-4">{u.email}</td>
+                        <td className="p-4 font-mono">{u.phone_number || '-'}</td>
+                        <td className="p-4 capitalize">
+                          <span className={`inline-block text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                            u.role === 'admin' ? 'bg-purple-50 text-purple-700' : 'bg-slate-100 text-slate-700'
+                          }`}>
+                            {u.role}
+                          </span>
+                        </td>
+                        <td className="p-4 text-center font-bold text-orange-600">{u.order_count} Orders</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
           )}
         </>
