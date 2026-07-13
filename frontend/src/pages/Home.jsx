@@ -5,6 +5,7 @@ import api from '../utils/api';
 import ProductCard from '../components/ProductCard';
 import Loader from '../components/Loader';
 import { useLocale } from '../context/LocaleContext';
+import kumravatHome from '../assets/kumravat-home.jpg';
 
 export default function Home() {
   const { t } = useLocale();
@@ -69,8 +70,8 @@ export default function Home() {
 
         <div className="flex-1 w-full max-w-md md:max-w-lg">
           <img
-            src="https://images.unsplash.com/photo-1609137144814-7e9b06857997?auto=format&fit=crop&w=800&q=80"
-            alt="Divya Pooja rituals"
+            src={kumravatHome}
+            alt="Kumravat Store"
             className="rounded-2xl shadow-xl w-full h-[320px] object-cover border-4 border-white"
           />
         </div>
