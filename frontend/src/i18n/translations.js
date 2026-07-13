@@ -148,6 +148,9 @@ const translations = {
       totalPayable: 'Total Payable',
       proceedToCheckout: 'Proceed to Checkout',
       removeItem: 'Remove item',
+      addedSuccess: 'Item Added to Cart!',
+      checkoutNotice: 'Your item has been successfully added to the cart. Please check your cart to proceed with the checkout process.',
+      viewCart: 'View Cart & Checkout',
     },
     checkout: {
       breadcrumbCart: 'Cart',
@@ -508,6 +511,9 @@ const translations = {
       totalPayable: 'कुल देय',
       proceedToCheckout: 'चेकआउट पर जाएं',
       removeItem: 'आईटम हटाएँ',
+      addedSuccess: 'कार्ट में उत्पाद जोड़ा गया!',
+      checkoutNotice: 'आपका उत्पाद सफलतापूर्वक कार्ट में जोड़ दिया गया है। चेकआउट प्रक्रिया के लिए कृपया अपनी कार्ट की जांच करें।',
+      viewCart: 'कार्ट देखें और चेकआउट करें',
     },
     checkout: {
       breadcrumbCart: 'कार्ट',

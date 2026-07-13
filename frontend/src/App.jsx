@@ -10,6 +10,7 @@ import { WishlistProvider } from './context/WishlistContext';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
+import CartToast from './components/CartToast';
 import { LocaleProvider } from './context/LocaleContext';
 
 // Pages
@@ -48,6 +49,7 @@ function AppContent() {
       <ScrollToTop />
       <div className="flex flex-col min-h-screen bg-[#fdfbf7]">
         <Navbar />
+        <CartToast />
         
         {/* Main Content Area */}
         <main className="flex-grow">

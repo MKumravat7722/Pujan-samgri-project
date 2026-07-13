@@ -7,6 +7,8 @@ const CartContext = createContext();
 export const CartProvider = ({ children }) => {
   const [cart, setCart] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [toast, setToast] = useState({ show: false, productName: '' });
+  const [toastTimeoutId, setToastTimeoutId] = useState(null);
   const { isAuthenticated } = useAuth();
 
   // Load cart when authentication status changes
@@ -35,12 +37,31 @@ export const CartProvider = ({ children }) => {
     }
   };
 
+  const showToast = (productName) => {
+    if (toastTimeoutId) {
+      clearTimeout(toastTimeoutId);
+    }
+    setToast({ show: true, productName });
+    const id = setTimeout(() => {
+      setToast({ show: false, productName: '' });
+    }, 6000);
+    setToastTimeoutId(id);
+  };
+
+  const closeToast = () => {
+    if (toastTimeoutId) {
+      clearTimeout(toastTimeoutId);
+    }
+    setToast({ show: false, productName: '' });
+  };
+
   const addToCart = async (product, quantity = 1) => {
     if (isAuthenticated) {
       try {
         setLoading(true);
         await api.post('/cart', { product_id: product.id, quantity });
         await fetchDBCart();
+        showToast(product.name);
       } catch (error) {
         console.error('Error adding to DB cart:', error);
       } finally {
@@ -63,6 +84,7 @@ export const CartProvider = ({ children }) => {
         localStorage.setItem('cart', JSON.stringify(updated));
         return updated;
       });
+      showToast(product.name);
     }
   };
 
@@ -130,7 +152,9 @@ export const CartProvider = ({ children }) => {
     clearCart,
     cartSubtotal,
     cartItemCount,
-    refreshCart: fetchDBCart
+    refreshCart: fetchDBCart,
+    toast,
+    closeToast
   };
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
