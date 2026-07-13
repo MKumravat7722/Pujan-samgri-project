@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { ShoppingCart, Heart, Search, User, Menu, X, LogOut, LayoutDashboard, MapPin } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
@@ -12,17 +12,21 @@ export default function Navbar() {
   const { wishlist } = useWishlist();
   const { locale, setLocale, t } = useLocale();
   const navigate = useNavigate();
-  const location = useLocation();
 
   const [searchQuery, setSearchQuery] = useState('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
 
+  const handleMobileMenuClick = () => {
+    setMobileMenuOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handleSearchSubmit = (e) => {
     e.preventDefault();
     if (searchQuery.trim()) {
       navigate(`/products?search=${encodeURIComponent(searchQuery)}`);
-      setMobileMenuOpen(false);
+      handleMobileMenuClick();
     }
   };
 
@@ -202,14 +206,14 @@ export default function Navbar() {
 
           <Link
             to="/products"
-            onClick={() => setMobileMenuOpen(false)}
+            onClick={handleMobileMenuClick}
             className="block text-slate-600 hover:text-orange-600 font-medium py-1.5 text-sm"
           >
             {t('navbar.allProducts')}
           </Link>
           <Link
             to="/blog"
-            onClick={() => setMobileMenuOpen(false)}
+            onClick={handleMobileMenuClick}
             className="block text-slate-600 hover:text-orange-600 font-medium py-1.5 text-sm"
           >
             {t('navbar.blog')}
@@ -220,7 +224,7 @@ export default function Navbar() {
               value={locale}
               onChange={(e) => {
                 setLocale(e.target.value);
-                setMobileMenuOpen(false);
+                handleMobileMenuClick();
               }}
               className="w-full text-slate-600 text-sm px-3 py-2 bg-white"
               aria-label={t('common.languageLabel')}
@@ -235,7 +239,7 @@ export default function Navbar() {
               {isAdmin && (
                 <Link
                   to="/admin"
-                  onClick={() => setMobileMenuOpen(false)}
+                  onClick={handleMobileMenuClick}
                   className="block text-orange-600 font-medium py-1.5 text-sm"
                 >
                   {t('navbar.adminPanel')}
@@ -243,21 +247,21 @@ export default function Navbar() {
               )}
               <Link
                 to="/profile"
-                onClick={() => setMobileMenuOpen(false)}
+                onClick={handleMobileMenuClick}
                 className="block text-slate-600 hover:text-orange-600 font-medium py-1.5 text-sm"
               >
                 {t('navbar.myProfile')}
               </Link>
               <Link
                 to="/orders"
-                onClick={() => setMobileMenuOpen(false)}
+                onClick={handleMobileMenuClick}
                 className="block text-slate-600 hover:text-orange-600 font-medium py-1.5 text-sm"
               >
                 {t('navbar.orderHistory')}
               </Link>
               <button
                 onClick={() => {
-                  setMobileMenuOpen(false);
+                  handleMobileMenuClick();
                   handleLogout();
                 }}
                 className="block w-full text-left text-red-600 font-medium py-1.5 text-sm cursor-pointer"
@@ -268,7 +272,7 @@ export default function Navbar() {
           ) : (
             <Link
               to="/login"
-              onClick={() => setMobileMenuOpen(false)}
+              onClick={handleMobileMenuClick}
               className="block text-center bg-orange-600 text-white py-2 rounded-full text-sm font-medium"
             >
               {t('navbar.signIn')}

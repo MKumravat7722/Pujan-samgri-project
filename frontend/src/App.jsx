@@ -9,6 +9,7 @@ import { WishlistProvider } from './context/WishlistContext';
 // Components
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import ScrollToTop from './components/ScrollToTop';
 import { LocaleProvider } from './context/LocaleContext';
 
 // Pages
@@ -44,6 +45,7 @@ const AdminRoute = ({ children }) => {
 function AppContent() {
   return (
     <Router>
+      <ScrollToTop />
       <div className="flex flex-col min-h-screen bg-[#fdfbf7]">
         <Navbar />
         
