@@ -1,9 +1,10 @@
 require "rails_helper"
 
 RSpec.describe "Api::V1::OrdersAndAdmin", type: :request do
-  let!(:category) { Category.create!(name: "Pooja Items", slug: "pooja-items") }
+  let!(:category) { create(:category, name: "Pooja Items", slug: "pooja-items") }
   let!(:product) do
-    Product.create!(
+    create(
+      :product,
       name: "Camphor",
       slug: "camphor",
       price: 100.0,
@@ -14,25 +15,26 @@ RSpec.describe "Api::V1::OrdersAndAdmin", type: :request do
   end
 
   let!(:customer) do
-    User.create!(
+    create(
+      :user,
       name: "Customer User",
       email: "customer@example.com",
-      password: "password123",
       role: "customer"
     )
   end
 
   let!(:admin) do
-    User.create!(
+    create(
+      :user,
+      :admin,
       name: "Admin User",
-      email: "admin@example.com",
-      password: "password123",
-      role: "admin"
+      email: "admin@example.com"
     )
   end
 
   let!(:address) do
-    Address.create!(
+    create(
+      :address,
       user: customer,
       street_address: "123 Temple Road",
       city: "Delhi",
@@ -44,7 +46,8 @@ RSpec.describe "Api::V1::OrdersAndAdmin", type: :request do
   end
 
   let!(:coupon) do
-    Coupon.create!(
+    create(
+      :coupon,
       code: "SAVE20",
       discount_type: "percentage",
       discount_value: 20.0,
@@ -96,9 +99,15 @@ RSpec.describe "Api::V1::OrdersAndAdmin", type: :request do
       end
 
       it "fails checkout if address does not belong to the user" do
-        other_user = User.create!(name: "Other", email: "other@example.com", password: "password")
-        other_address = Address.create!(
-          user: other_user, street_address: "Other Street", city: "City", state: "State", postal_code: "123", country: "India"
+        other_user = create(:user, name: "Other", email: "other@example.com")
+        other_address = create(
+          :address,
+          user: other_user,
+          street_address: "Other Street",
+          city: "City",
+          state: "State",
+          postal_code: "123",
+          country: "India"
         )
 
         post api_v1_orders_path, params: {

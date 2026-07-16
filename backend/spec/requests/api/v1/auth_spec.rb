@@ -11,14 +11,7 @@ RSpec.describe "Api::V1::Auths", type: :request do
     }
   end
 
-  let!(:user) do
-    User.create!(
-      name: "Existing User",
-      email: "existing_user@example.com",
-      password: "password123",
-      role: "customer"
-    )
-  end
+  let!(:user) { create(:user, email: "existing_user@example.com") }
 
   describe "POST /api/v1/auth/register" do
     context "with valid parameters" do
