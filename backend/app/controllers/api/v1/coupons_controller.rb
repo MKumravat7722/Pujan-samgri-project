@@ -18,7 +18,7 @@ class Api::V1::CouponsController < ApplicationController
         discount_amount: discount
       }, status: :ok
     else
-      render json: { valid: false, error: 'Coupon code is invalid, expired, or has reached its usage limit.' }, status: :ok
+      render json: { valid: false, error: "Coupon code is invalid, expired, or has reached its usage limit." }, status: :ok
     end
   end
 end

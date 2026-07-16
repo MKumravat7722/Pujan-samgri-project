@@ -32,7 +32,7 @@ class Api::V1::OrdersController < ApplicationController
         order_items: order_items
       }, status: :ok
     else
-      render json: { error: 'Order not found' }, status: :not_found
+      render json: { error: "Order not found" }, status: :not_found
     end
   end
 
@@ -40,12 +40,12 @@ class Api::V1::OrdersController < ApplicationController
   def create
     # Find shipping address
     shipping_address = current_user.addresses.find_by(id: params[:shipping_address_id])
-    return render json: { error: 'Valid shipping address required' }, status: :unprocessable_entity unless shipping_address
+    return render json: { error: "Valid shipping address required" }, status: :unprocessable_entity unless shipping_address
 
     billing_address = current_user.addresses.find_by(id: params[:billing_address_id]) || shipping_address
 
     cart_items = current_user.cart_items.includes(:product)
-    return render json: { error: 'Your cart is empty' }, status: :unprocessable_entity if cart_items.empty?
+    return render json: { error: "Your cart is empty" }, status: :unprocessable_entity if cart_items.empty?
 
     # Calculate Totals
     subtotal = 0.0
@@ -61,7 +61,7 @@ class Api::V1::OrdersController < ApplicationController
       if coupon&.valid_for_use?
         discount = coupon.calculate_discount(subtotal)
       else
-        return render json: { error: 'Invalid or expired coupon' }, status: :unprocessable_entity
+        return render json: { error: "Invalid or expired coupon" }, status: :unprocessable_entity
       end
     end
 
@@ -81,9 +81,9 @@ class Api::V1::OrdersController < ApplicationController
         # Temporarily forcing COD while online payments are disabled.
         # Original behavior: payment_method: params[:payment_method] || 'cod',
         # payment_status: params[:payment_method] == 'cod' ? 'pending' : 'paid',
-        payment_method: 'cod',
-        payment_status: 'pending', # cash orders remain pending until delivery
-        status: 'pending',
+        payment_method: "cod",
+        payment_status: "pending", # cash orders remain pending until delivery
+        status: "pending",
         coupon: coupon
       )
 
@@ -92,7 +92,7 @@ class Api::V1::OrdersController < ApplicationController
       # Create Order Items and decrease stock
       cart_items.each do |item|
         product = item.product
-        
+
         # Check stock availability
         if product.inventory_quantity < item.quantity
           raise ActiveRecord::Rollback, "Product #{product.name} is out of stock or does not have enough inventory."
@@ -116,12 +116,12 @@ class Api::V1::OrdersController < ApplicationController
       # Clear cart
       current_user.cart_items.destroy_all
 
-      render json: { message: 'Order placed successfully', order_number: order.order_number, order: order }, status: :created
+      render json: { message: "Order placed successfully", order_number: order.order_number, order: order }, status: :created
       return
     end
 
     # If transaction rolled back due to error (e.g. out of stock), handle return
-    render json: { error: 'Could not place order due to stock constraints.' }, status: :unprocessable_entity
+    render json: { error: "Could not place order due to stock constraints." }, status: :unprocessable_entity
   rescue => e
     render json: { error: "Failed to place order: #{e.message}" }, status: :unprocessable_entity
   end

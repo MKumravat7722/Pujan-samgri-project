@@ -19,11 +19,11 @@ class User < ApplicationRecord
   end
 
   def admin?
-    role == 'admin'
+    role == "admin"
   end
 
   def customer?
-    role == 'customer'
+    role == "customer"
   end
 
   # Generate JWT Token for user
@@ -34,17 +34,22 @@ class User < ApplicationRecord
       role: role,
       exp: 7.days.from_now.to_i
     }
-    # Secret key should be configured in credentials or env, fallback for development
-    secret_key = Rails.application.credentials.secret_key_base || ENV['JWT_SECRET_KEY'] || 'fallback_secret_key'
-    JWT.encode(payload, secret_key, 'HS256')
+    JWT.encode(payload, self.class.jwt_secret, "HS256")
   end
 
   # Decode JWT Token
   def self.decode_jwt(token)
-    secret_key = Rails.application.credentials.secret_key_base || ENV['JWT_SECRET_KEY'] || 'fallback_secret_key'
-    decoded = JWT.decode(token, secret_key, true, { algorithm: 'HS256' })[0]
+    decoded = JWT.decode(token, jwt_secret, true, { algorithm: "HS256" })[0]
     HashWithIndifferentAccess.new(decoded)
   rescue JWT::DecodeError
     nil
+  end
+
+  def self.jwt_secret
+    if Rails.env.production? && Rails.application.credentials.secret_key_base.blank? && ENV["JWT_SECRET_KEY"].blank?
+      raise "Missing JWT_SECRET_KEY or secret_key_base in production!"
+    end
+
+    Rails.application.credentials.secret_key_base || ENV["JWT_SECRET_KEY"] || "fallback_secret_key"
   end
 end

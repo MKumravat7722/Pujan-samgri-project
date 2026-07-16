@@ -7,11 +7,15 @@
 
 Rails.application.config.middleware.insert_before 0, Rack::Cors do
   allow do
-    origins "*" # In production, configure this to match specific frontend domains
+    if Rails.env.production?
+      origins ENV["ALLOWED_ORIGINS"] ? ENV["ALLOWED_ORIGINS"].split(",") : []
+    else
+      origins "*"
+    end
 
     resource "*",
       headers: :any,
-      methods: [:get, :post, :put, :patch, :delete, :options, :head],
-      expose: ["Authorization"] # Expose JWT token in Authorization header if needed
+      methods: [ :get, :post, :put, :patch, :delete, :options, :head ],
+      expose: [ "Authorization" ] # Expose JWT token in Authorization header if needed
   end
 end

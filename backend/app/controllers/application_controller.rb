@@ -11,24 +11,24 @@ class ApplicationController < ActionController::API
   end
 
   def authenticate_user!
-    render json: { error: 'Unauthorized access. Please log in.' }, status: :unauthorized unless current_user
+    render json: { error: "Unauthorized access. Please log in." }, status: :unauthorized unless current_user
   end
 
   def require_admin!
     authenticate_user!
     return if performed? # Stop if already responded with unauthorized
 
-    render json: { error: 'Forbidden. Admin privileges required.' }, status: :forbidden unless current_user.admin?
+    render json: { error: "Forbidden. Admin privileges required." }, status: :forbidden unless current_user.admin?
   end
 
   private
 
   # Decodes token from the Authorization header
   def authorize_request
-    header = request.headers['Authorization']
+    header = request.headers["Authorization"]
     return nil if header.blank?
 
-    token = header.split(' ').last
+    token = header.split(" ").last
     return nil if token.blank?
 
     decoded = User.decode_jwt(token)

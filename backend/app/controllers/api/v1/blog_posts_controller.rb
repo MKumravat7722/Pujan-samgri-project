@@ -12,7 +12,7 @@ class Api::V1::BlogPostsController < ApplicationController
     if post
       render json: post, status: :ok
     else
-      render json: { error: 'Blog post not found' }, status: :not_found
+      render json: { error: "Blog post not found" }, status: :not_found
     end
   end
 end

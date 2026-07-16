@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:3000/api/v1',
+  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:3010/api/v1',
 });
 
 // Request interceptor to add authorization token
@@ -28,9 +28,9 @@ api.interceptors.request.use(
 
 export const getBackendBaseUrl = () => {
   try {
-    return new URL(import.meta.env.VITE_API_URL || 'http://localhost:3000/api/v1').origin;
+    return new URL(import.meta.env.VITE_API_URL || 'http://localhost:3010/api/v1').origin;
   } catch (error) {
-    return 'http://localhost:3000';
+    return 'http://localhost:3010';
   }
 };
 

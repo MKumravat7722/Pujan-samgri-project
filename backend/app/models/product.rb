@@ -17,7 +17,7 @@ class Product < ApplicationRecord
   before_validation :generate_slug, on: :create
   before_save :adjust_status_based_on_inventory
 
-  scope :active, -> { where(status: 'active') }
+  scope :active, -> { where(status: "active") }
   scope :visible_to_customers, -> { where(status: %w[active out_of_stock]) }
   scope :featured, -> { visible_to_customers.where(featured: true) }
   scope :best_selling, -> { visible_to_customers.where(best_selling: true) }
@@ -50,10 +50,10 @@ class Product < ApplicationRecord
   end
 
   def adjust_status_based_on_inventory
-    if inventory_quantity == 0 && status == 'active'
-      self.status = 'out_of_stock'
-    elsif inventory_quantity > 0 && status == 'out_of_stock'
-      self.status = 'active'
+    if inventory_quantity == 0 && status == "active"
+      self.status = "out_of_stock"
+    elsif inventory_quantity > 0 && status == "out_of_stock"
+      self.status = "active"
     end
   end
 end

@@ -1,5 +1,5 @@
 class Api::V1::ProductsController < ApplicationController
-  before_action :authenticate_user!, only: [:create_review]
+  before_action :authenticate_user!, only: [ :create_review ]
 
   # GET /api/v1/products
   def index
@@ -10,7 +10,7 @@ class Api::V1::ProductsController < ApplicationController
       category = Category.find_by(slug: params[:category]) || Category.find_by(id: params[:category])
       if category
         # Include products of this category and all its subcategories
-        category_ids = [category.id] + category.subcategories.pluck(:id)
+        category_ids = [ category.id ] + category.subcategories.pluck(:id)
         products = products.where(category_id: category_ids)
       end
     end
@@ -29,19 +29,19 @@ class Api::V1::ProductsController < ApplicationController
     end
 
     # Custom attributes filter
-    products = products.where(featured: true) if params[:featured] == 'true'
-    products = products.where(best_selling: true) if params[:best_selling] == 'true'
-    products = products.where(new_arrival: true) if params[:new_arrival] == 'true'
+    products = products.where(featured: true) if params[:featured] == "true"
+    products = products.where(best_selling: true) if params[:best_selling] == "true"
+    products = products.where(new_arrival: true) if params[:new_arrival] == "true"
 
     # Sorting
     case params[:sort]
-    when 'price_asc'
+    when "price_asc"
       products = products.order(price: :asc)
-    when 'price_desc'
+    when "price_desc"
       products = products.order(price: :desc)
-    when 'rating'
+    when "rating"
       products = products.order(average_rating: :desc)
-    when 'newest'
+    when "newest"
       products = products.order(created_at: :desc)
     else
       products = products.order(created_at: :desc)
@@ -64,7 +64,7 @@ class Api::V1::ProductsController < ApplicationController
   # GET /api/v1/products/:slug_or_id
   def show
     product = Product.visible_to_customers.find_by(slug: params[:id]) || Product.visible_to_customers.find_by(id: params[:id])
-    
+
     if product
       reviews = product.reviews.includes(:user).order(created_at: :desc).map do |review|
         review.as_json.merge(user_name: review.user.name)
@@ -82,14 +82,14 @@ class Api::V1::ProductsController < ApplicationController
         related_products: related_products
       }, status: :ok
     else
-      render json: { error: 'Product not found' }, status: :not_found
+      render json: { error: "Product not found" }, status: :not_found
     end
   end
 
   # POST /api/v1/products/:id/reviews
   def create_review
     product = Product.visible_to_customers.find_by(id: params[:id])
-    return render json: { error: 'Product not found' }, status: :not_found unless product
+    return render json: { error: "Product not found" }, status: :not_found unless product
 
     review = product.reviews.new(review_params)
     review.user = current_user

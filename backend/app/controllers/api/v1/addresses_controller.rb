@@ -1,6 +1,6 @@
 class Api::V1::AddressesController < ApplicationController
   before_action :authenticate_user!
-  before_action :set_address, only: [:update, :destroy]
+  before_action :set_address, only: [ :update, :destroy ]
 
   # GET /api/v1/addresses
   def index
@@ -30,14 +30,14 @@ class Api::V1::AddressesController < ApplicationController
   # DELETE /api/v1/addresses/:id
   def destroy
     @address.destroy
-    render json: { message: 'Address deleted successfully' }, status: :ok
+    render json: { message: "Address deleted successfully" }, status: :ok
   end
 
   private
 
   def set_address
     @address = current_user.addresses.find_by(id: params[:id])
-    render json: { error: 'Address not found' }, status: :not_found unless @address
+    render json: { error: "Address not found" }, status: :not_found unless @address
   end
 
   def address_params

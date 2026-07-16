@@ -1,6 +1,6 @@
 class Api::V1::Admin::CategoriesController < ApplicationController
   before_action :require_admin!
-  before_action :set_category, only: [:show, :update, :destroy]
+  before_action :set_category, only: [ :show, :update, :destroy ]
 
   # GET /api/v1/admin/categories
   def index
@@ -40,14 +40,14 @@ class Api::V1::Admin::CategoriesController < ApplicationController
   # DELETE /api/v1/admin/categories/:id
   def destroy
     @category.destroy
-    render json: { message: 'Category deleted successfully' }, status: :ok
+    render json: { message: "Category deleted successfully" }, status: :ok
   end
 
   private
 
   def set_category
     @category = Category.find_by(id: params[:id])
-    render json: { error: 'Category not found' }, status: :not_found unless @category
+    render json: { error: "Category not found" }, status: :not_found unless @category
   end
 
   def category_params

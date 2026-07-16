@@ -3,9 +3,9 @@ class Api::V1::Admin::DashboardController < ApplicationController
 
   # GET /api/v1/admin/dashboard
   def index
-    total_sales = Order.where(payment_status: 'paid').sum(:total_amount).to_f
+    total_sales = Order.where(payment_status: "paid").sum(:total_amount).to_f
     total_orders = Order.count
-    total_customers = User.where(role: 'customer').count
+    total_customers = User.where(role: "customer").count
     total_products = Product.count
 
     recent_orders = Order.order(created_at: :desc).limit(5).map do |order|

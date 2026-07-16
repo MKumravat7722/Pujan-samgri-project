@@ -48,7 +48,7 @@ Rails.application.configure do
 
   # Replace the default in-process and non-durable queuing backend for Active Job.
   # Allow switching to inline jobs for quick testing by setting INLINE_JOBS=true in the environment.
-  config.active_job.queue_adapter = ENV['INLINE_JOBS'] == 'false' ? :solid_queue : :inline
+  config.active_job.queue_adapter = ENV["INLINE_JOBS"] == "false" ? :solid_queue : :inline
   config.solid_queue.connects_to = { database: { writing: :queue } }
 
   # Ignore bad email addresses and do not raise email delivery errors.
@@ -58,9 +58,9 @@ Rails.application.configure do
   # Set host to be used by links generated in mailer templates.
   # Configure host for URL/link helpers. Provide `BACKEND_HOST` env var (e.g. "pujan-samagri-backend.onrender.com").
   backend_host = ENV.fetch("BACKEND_HOST") { ENV["RENDER_EXTERNAL_URL"] || "pujan-samagri-backend.onrender.com" }
-  config.action_mailer.default_url_options = { host: backend_host, protocol: 'https' }
+  config.action_mailer.default_url_options = { host: backend_host, protocol: "https" }
   Rails.application.routes.default_url_options[:host] = backend_host
-  Rails.application.routes.default_url_options[:protocol] = 'https'
+  Rails.application.routes.default_url_options[:protocol] = "https"
 
   # Specify outgoing SMTP server. Remember to add smtp/* credentials via rails credentials:edit.
   # config.action_mailer.smtp_settings = {

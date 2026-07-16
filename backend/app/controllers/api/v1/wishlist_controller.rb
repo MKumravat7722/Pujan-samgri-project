@@ -14,7 +14,7 @@ class Api::V1::WishlistController < ApplicationController
   # POST /api/v1/wishlist
   def create
     product = Product.visible_to_customers.find_by(id: params[:product_id])
-    return render json: { error: 'Product not found' }, status: :not_found unless product
+    return render json: { error: "Product not found" }, status: :not_found unless product
 
     wishlist_item = current_user.wishlist_items.new(product_id: product.id)
 
@@ -30,12 +30,12 @@ class Api::V1::WishlistController < ApplicationController
   # DELETE /api/v1/wishlist/:product_id
   def destroy
     wishlist_item = current_user.wishlist_items.find_by(product_id: params[:id])
-    
+
     if wishlist_item
       wishlist_item.destroy
-      render json: { message: 'Product removed from wishlist' }, status: :ok
+      render json: { message: "Product removed from wishlist" }, status: :ok
     else
-      render json: { error: 'Wishlist item not found' }, status: :not_found
+      render json: { error: "Wishlist item not found" }, status: :not_found
     end
   end
 end

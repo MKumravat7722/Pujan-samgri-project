@@ -1,6 +1,6 @@
 class Api::V1::Admin::ProductsController < ApplicationController
   before_action :require_admin!
-  before_action :set_product, only: [:show, :update, :destroy]
+  before_action :set_product, only: [ :show, :update, :destroy ]
 
   # GET /api/v1/admin/products
   def index
@@ -40,7 +40,7 @@ class Api::V1::Admin::ProductsController < ApplicationController
         return render json: { errors: @product.errors.full_messages }, status: :unprocessable_entity
       end
 
-      if params[:clear_images] == 'true' || params[:clear_images] == true
+      if params[:clear_images] == "true" || params[:clear_images] == true
         @product.images.purge
       end
 
@@ -53,19 +53,19 @@ class Api::V1::Admin::ProductsController < ApplicationController
   # DELETE /api/v1/admin/products/:id
   def destroy
     if @product.destroy
-      render json: { message: 'Product deleted successfully' }, status: :ok
+      render json: { message: "Product deleted successfully" }, status: :ok
     else
-      render json: { errors: @product.errors.full_messages.presence || ['Unable to delete product'] }, status: :unprocessable_entity
+      render json: { errors: @product.errors.full_messages.presence || [ "Unable to delete product" ] }, status: :unprocessable_entity
     end
   rescue ActiveRecord::InvalidForeignKey => e
-    render json: { errors: [e.message] }, status: :unprocessable_entity
+    render json: { errors: [ e.message ] }, status: :unprocessable_entity
   end
 
   private
 
   def set_product
     @product = Product.find_by(id: params[:id])
-    render json: { error: 'Product not found' }, status: :not_found unless @product
+    render json: { error: "Product not found" }, status: :not_found unless @product
   end
 
   def attach_images(record)

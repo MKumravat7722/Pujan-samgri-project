@@ -11,5 +11,9 @@ module ActiveSupport
     fixtures :all
 
     # Add more helper methods to be used by all tests here...
+    def auth_headers(user)
+      token = user.generate_jwt
+      { "Authorization" => "Bearer #{token}" }
+    end
   end
 end

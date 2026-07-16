@@ -1,6 +1,6 @@
 class Api::V1::Admin::CouponsController < ApplicationController
   before_action :require_admin!
-  before_action :set_coupon, only: [:show, :update, :destroy]
+  before_action :set_coupon, only: [ :show, :update, :destroy ]
 
   # GET /api/v1/admin/coupons
   def index
@@ -35,14 +35,14 @@ class Api::V1::Admin::CouponsController < ApplicationController
   # DELETE /api/v1/admin/coupons/:id
   def destroy
     @coupon.destroy
-    render json: { message: 'Coupon deleted successfully' }, status: :ok
+    render json: { message: "Coupon deleted successfully" }, status: :ok
   end
 
   private
 
   def set_coupon
     @coupon = Coupon.find_by(id: params[:id])
-    render json: { error: 'Coupon not found' }, status: :not_found unless @coupon
+    render json: { error: "Coupon not found" }, status: :not_found unless @coupon
   end
 
   def coupon_params

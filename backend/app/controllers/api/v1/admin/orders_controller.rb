@@ -1,6 +1,6 @@
 class Api::V1::Admin::OrdersController < ApplicationController
   before_action :require_admin!
-  before_action :set_order, only: [:show, :update, :destroy]
+  before_action :set_order, only: [ :show, :update, :destroy ]
 
   # GET /api/v1/admin/orders
   def index
@@ -24,7 +24,7 @@ class Api::V1::Admin::OrdersController < ApplicationController
 
     render json: {
       order: @order.as_json.merge(
-        user: @order.user.as_json(only: [:name, :email, :phone_number]),
+        user: @order.user.as_json(only: [ :name, :email, :phone_number ]),
         shipping_address: @order.shipping_address,
         billing_address: @order.billing_address
       ),
@@ -44,14 +44,14 @@ class Api::V1::Admin::OrdersController < ApplicationController
   # DELETE /api/v1/admin/orders/:id
   def destroy
     @order.destroy
-    render json: { message: 'Order deleted successfully' }, status: :ok
+    render json: { message: "Order deleted successfully" }, status: :ok
   end
 
   private
 
   def set_order
     @order = Order.find_by(id: params[:id])
-    render json: { error: 'Order not found' }, status: :not_found unless @order
+    render json: { error: "Order not found" }, status: :not_found unless @order
   end
 
   def order_params

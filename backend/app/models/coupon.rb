@@ -4,7 +4,7 @@ class Coupon < ApplicationRecord
   validates :code, presence: true, uniqueness: { case_sensitive: false }
   validates :discount_type, presence: true, inclusion: { in: %w[percentage flat] }
   validates :discount_value, presence: true, numericality: { greater_than: 0 }
-  validates :active, inclusion: { in: [true, false] }
+  validates :active, inclusion: { in: [ true, false ] }
   validates :usage_count, presence: true, numericality: { only_integer: true, greater_than_or_equal_to: 0 }
 
   # Check if coupon is currently valid
@@ -20,10 +20,10 @@ class Coupon < ApplicationRecord
   def calculate_discount(subtotal)
     return 0.0 unless valid_for_use?
 
-    if discount_type == 'percentage'
+    if discount_type == "percentage"
       (subtotal * (discount_value / 100.0)).round(2)
-    elsif discount_type == 'flat'
-      [discount_value, subtotal].min.to_f
+    elsif discount_type == "flat"
+      [ discount_value, subtotal ].min.to_f
     else
       0.0
     end
