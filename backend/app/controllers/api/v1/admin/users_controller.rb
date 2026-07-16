@@ -23,6 +23,7 @@ class Api::V1::Admin::UsersController < ApplicationController
 
   # PUT /api/v1/admin/users/:id
   def update
+    @user.role = params[:role] if params[:role].present?
     if @user.update(user_params)
       render json: @user.as_json(except: [ :password_digest ]), status: :ok
     else
@@ -48,6 +49,6 @@ class Api::V1::Admin::UsersController < ApplicationController
   end
 
   def user_params
-    params.permit(:name, :email, :phone_number, :role)
+    params.permit(:name, :email, :phone_number)
   end
 end
