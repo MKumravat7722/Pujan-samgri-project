@@ -3,10 +3,10 @@ require "rails_helper"
 RSpec.describe "Api::V1::BlogsCategoriesAndCoupons", type: :request do
   let!(:blog_post) { create(:blog_post, title: "Worship Tips", published_at: 1.day.ago) }
   let!(:draft_blog_post) { create(:blog_post, title: "Future Tips", published_at: 1.day.from_now) }
-  
+
   let!(:parent_category) { create(:category, name: "Roots", parent_id: nil) }
   let!(:sub_category) { create(:category, name: "Leaves", parent_id: parent_category.id) }
-  
+
   let!(:coupon) { create(:coupon, code: "DISCOUNT50", discount_type: "flat", discount_value: 50.0) }
   let!(:customer) { create(:user) }
 

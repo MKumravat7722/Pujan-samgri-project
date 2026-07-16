@@ -3,12 +3,12 @@ require "rails_helper"
 RSpec.describe "Api::V1::AdminOperations", type: :request do
   let!(:admin) { create(:user, :admin) }
   let!(:customer) { create(:user) }
-  
+
   let!(:category) { create(:category) }
   let!(:product) { create(:product, category: category) }
   let!(:coupon) { create(:coupon) }
   let!(:address) { create(:address, user: customer) }
-  
+
   let!(:order) do
     Order.create!(
       user: customer,
@@ -24,7 +24,7 @@ RSpec.describe "Api::V1::AdminOperations", type: :request do
   describe "Admin Dashboard" do
     it "allows access to admin and returns stats" do
       get api_v1_admin_dashboard_path, headers: auth_headers(admin), as: :json
-      
+
       expect(response).to have_http_status(:ok)
       json = JSON.parse(response.body)
       expect(json).to have_key("stats")
@@ -32,7 +32,7 @@ RSpec.describe "Api::V1::AdminOperations", type: :request do
 
     it "denies access to regular customer" do
       get api_v1_admin_dashboard_path, headers: auth_headers(customer), as: :json
-      
+
       expect(response).to have_http_status(:forbidden)
     end
   end
